@@ -267,6 +267,9 @@ gf_add_tool_commands '
         update_io_latency
     }
 
+    # Perform timing update
+    update_timing -full
+
     # Timing analysis
     set TASK_NAME_JOINED [regsub {_\w+} $TASK_NAME {}]
     `@tempus_sta_reports`

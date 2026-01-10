@@ -189,9 +189,11 @@ gf_add_tool_commands '
         update_io_latency
     }
 
+    # Perform timing update
+    update_timing -full
+
     # Timing analysis
     set TASK_NAME_JOINED $TASK_NAME
-    exec mkdir -p ./reports/$TASK_NAME
     `@tempus_sta_reports`
     
     # Report collected metrics

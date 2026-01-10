@@ -2,7 +2,7 @@
 # Generic Flow v5.5.4 (December 2025)
 ################################################################################
 #
-# Copyright 2011-2025 Gennady Kirpichev
+# Copyright 2011-2026 Gennady Kirpichev
 #
 #    https://github.com/32xlr8/gflow.git
 #    https://gitflic.ru/project/32xlr8/gflow

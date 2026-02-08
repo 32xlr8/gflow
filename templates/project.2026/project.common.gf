@@ -86,8 +86,8 @@ gf_create_step -name init_shell_environment '
     # License options
     <PLACEHOLDER>
     # export CDS_LIC_ONLY=1
-    # export CDS_LIC_FILE=/path/to/license.dat:10000@lic_server1:10000@lic_server2
-    export LM_LICENSE_FILE=10000@lic_server1:10000>lic_server2
+    # export "CDS_LIC_FILE=/path/to/license.dat:10000@lic_server1:10000@lic_server2"
+    export LM_LICENSE_FILE="10000@lic_server1:10000>lic_server2"
 
     # Startup options
     export CDS_AUTO_32BIT=NONE

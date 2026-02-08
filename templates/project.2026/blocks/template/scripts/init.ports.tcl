@@ -31,8 +31,8 @@ align_pins
 # Batch mode on
 set_db assign_pins_edit_in_batch true
 
-# Clock port                
-edit_pin -pin CLOCK -layer_vertical M7 -edge 0 -snap track -assign {0.000 0.000} -pin_width 0.000 -pin_depth 0.000
+# Clock ports
+edit_pin -pin CLOCK -layer_vertical M4 -edge 0 -snap track -assign {0.000 0.000} -pin_width 0.000 -pin_depth 0.000
 
 # Spread grouped ports
 <PLACEHOLDER>

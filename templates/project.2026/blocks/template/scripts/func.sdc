@@ -47,7 +47,7 @@ create_clock -period $period_fast_clk -name fast_clk [get_ports "fast_clk"]
 # set_clock_groups -physically_exclusive -group [get_clocks "fast_clk"] -group [get_clocks "slow_clk"]
 
 # # Async FIFO between primary and secondary clocks
-# set_clock_groups -asynchronous -allowpaths -group [get_clocks "fast_clk"] -group [get_clocks "slow_clk"]
+# set_clock_groups -asynchronous -allow_paths -group [get_clocks "fast_clk"] -group [get_clocks "slow_clk"]
 # set_max_delay 1.000 -from [get_clocks "fast_clk"] -to [get_clocks "slow_clk"]
 # set_max_delay 1.000 -to [get_clocks "fast_clk"] -from [get_clocks "slow_clk"]
 # set_min_delay 0.000 -from [get_clocks "fast_clk"] -to [get_clocks "slow_clk"]

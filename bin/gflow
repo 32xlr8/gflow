@@ -6116,29 +6116,10 @@ function gf_expand_content {
     '
 
     local gf_paste_variables_perl='
-        my %variables; my $variable = "";
-        my $is_content = 0;
         my $content = "";
 
-        # Parse arguments
-        while (<STDIN>) {
-            if ($is_content) {
-                $content .= $_;
-            } else {
-                if ($variable ne "") {
-                    my $is_done = 0; $is_done = 1 if (s/\<gf_var\n$//);
-                    $variables{$variable} .= $_;
-                    $variable = "" if ($is_done);
-                } elsif (/^gf_var\>(\S+)\<gf_var\n$/) {
-                    next;
-                } elsif (/^gf_var\>(\S+)\n$/) {
-                    $variable = $1;
-                    $variables{$variable} = "";
-                } elsif (/^\<gf_content\>\n$/) {
-                    $is_content = 1;
-                }
-            }
-        }
+        # Get content
+        $content .= $_ while (<STDIN>);
 
         # Global variables
         my $global_variables_count = 0;
@@ -6164,14 +6145,14 @@ function gf_expand_content {
             } elsif ($stack =~ / $name /) {
                 print "gf_error \"Recursive substitution of variable '${GFH7}'$name'${GFC0}' is not allowed.\"\n";
 
-            } elsif (!(defined $variables{$name})) {
+            } elsif (!(defined $ENV{$name})) {
                 if ($options{-optional}) {
                     print "gf_info \"Variable '${GFH7}'$name'${GFC0}' is not defined.\"\n";
                 } else {
                     print "gf_error \"Variable '${GFH7}'$name'${GFC0}' is not defined.\"\n";
                 }
 
-            } elsif ($variables{$name} =~ /^\s*$/) {
+            } elsif ($ENV{$name} =~ /^\s*$/) {
                 if ($options{-optional}) {
                     print "gf_info \"Flow variable '${GFH7}'$name'${GFC0}' is empty.\"\n";
                 } else {
@@ -6179,7 +6160,7 @@ function gf_expand_content {
                 }
 
             } else {
-                $content = $variables{$name};
+                $content = $ENV{$name};
                 if ($content =~ /\<PLACEHOLDER|PLACEHOLDER\!/gm) {
                     print "gf_warning \"Flow variable '${GFH7}'$name'${GFC0}' contains placeholder.\"\n";
                 }
@@ -6247,56 +6228,31 @@ function gf_expand_content {
         print $data;
     ')"
 
-    # Get variables list
-    gf_variables="$(for variable in $(echo "$gf_content" | perl -e '
-        my %variables = ();
+    gf_content="$(export $(compgen -v); echo "$gf_content" | perl -e "$gf_paste_variables_perl")"
+    gf_debug gf_content
+
+    # Print messages
+    >&2 eval "$(echo "$gf_content" | perl -e '
+        my $is_print = 1;
         while (<STDIN>) {
-            $variables{$1} = 1 while (s/(?![^\\]\\)\`\$(\w+)(\s[^\`\n]+)?\`//);
+            $is_print = 0 if (/^<==gf_content==>$/);
+            print if ($is_print);
         }
-        print join(" ", keys %variables);
-    '); do
-        if [ -z $(eval "[[ -z \${$variable+x} ]] && echo 1") ]; then
-            echo "gf_var>$variable"$'\n'"$(eval "echo -n \"\$$variable\"")<gf_var"
-        else
-            echo "gf_var>$variable<gf_var"
-        fi
-    done)"
+    ')"
 
-    # Replace variables with values
-    if [ -n "$gf_variables" ]; then
-        gf_debug gf_variables
-
-        gf_debug gf_content
-        gf_content="$(echo "$gf_variables"$'\n'"<gf_content>"$'\n'"$gf_content" | perl -e "$gf_paste_variables_perl")"
-        # gf_debug gf_content
-
-        # Print messages
-        >&2 eval "$(echo "$gf_content" | perl -e '
-            my $is_print = 1;
-            while (<STDIN>) {
-                $is_print = 0 if (/^<==gf_content==>$/);
-                print if ($is_print);
+    # Remove messages
+    echo "$gf_content" | perl -e '
+        my $is_print = 0;
+        my $data = "";
+        while (<STDIN>) {
+            if (/^<==gf_content==>$/) {
+                $is_print = 1;
+                next;
             }
-        ')"
-
-        # Remove messages
-        echo "$gf_content" | perl -e '
-            my $is_print = 0;
-            my $data = "";
-            while (<STDIN>) {
-                if (/^<==gf_content==>$/) {
-                    $is_print = 1;
-                    next;
-                }
-                $data .= $_ if ($is_print);
-            }
-            print $data;
-        '
-
-    # No variables
-    else
-        echo "$gf_content"
-    fi
+            $data .= $_ if ($is_print);
+        }
+        print $data;
+    '
 }
 
 gf_help_command '

@@ -82,5 +82,5 @@ set_output_delay [expr 0.40*$period_fast_clk] -clock fast_clk [remove_from_colle
 # set_false_path -from [get_pins "PATTERN"] -to [get_pins "PATTERN"]
 
 # # Multi-cycle paths
-# set_multi_cycle_path 2 -setup -from [get_pins "PATTERN"]
-# set_multi_cycle_path 1 -hold -from [get_pins "PATTERN"]
+# set_multicycle_path 2 -setup -from [get_pins "PATTERN"]
+# set_multicycle_path 1 -hold -from [get_pins "PATTERN"]

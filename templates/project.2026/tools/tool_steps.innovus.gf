@@ -1186,7 +1186,7 @@ gf_create_step -name innovus_procs_reports '
         redirect paths.txt {
             foreach_in_collection path [eval $command] {
                 set launching_pin [get_db $path .launching_point]
-                if {[get_db $launching_pin] .obj_type==pin} {set launching_pin [lindex [get_db $path .timing_points.pin] 1]}
+                if {[get_db $launching_pin .obj_type]=="pin"} {set launching_pin [lindex [get_db $path .timing_points.pin] 1]}
                 puts "[get_db $path .slack]\t[get_db $path .path_delay]\t[get_db $launching_pin .name]\t[get_db $path .capturing_point.name]"
             }
         }

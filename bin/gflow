@@ -6228,7 +6228,14 @@ function gf_expand_content {
         print $data;
     ')"
 
-    gf_content="$(export $(compgen -v); echo "$gf_content" | perl -e "$gf_paste_variables_perl")"
+    # Paste variables and steps
+    gf_content="$(export $((set -o posix; set; echo "$gf_content") | perl -e '
+        my %variables = ();
+        while (<STDIN>) {
+            $variables{$1} = 1 while (s/(?![^\\]\\)\`\$(\w+)(\s[^\`\n]+)?\`//);
+        }
+        print join(" ", keys %variables);
+    '); echo "$gf_content" | perl -e "$gf_paste_variables_perl")"
     gf_debug gf_content
 
     # Print messages

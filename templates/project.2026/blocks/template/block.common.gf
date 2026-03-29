@@ -312,6 +312,10 @@ INNOVUS_ROUTE_FLIPCHIP_SCRIPT='../../../../scripts/route.flipchip.tcl'
 # INNOVUS_NETLIST_FILES='../../../genus.fe.0000/out/SynMap.v'
 # INNOVUS_NETLIST_FILES='../../../genus.fe.0000/out/SynOpt.v'
 
+# # MMMC configuration for implementation (optional, will be crated if empty)
+# INNOVUS_MMMC_FILE='../../../../data/*.mmmc.tcl'
+# INNOVUS_OCV_FILE='../../../../data/*.ocv.tcl'
+
 # # Scan chains definition DEF file (required for DFT)
 # INNOVUS_SCANDEF_FILE='../../../../data/DESIGN_NAME.*.scandef'
 

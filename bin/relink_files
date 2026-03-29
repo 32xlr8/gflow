@@ -451,6 +451,9 @@ GF_IS_SPACE=1
 # Undo changes flag
 gf_undo_modified=
 
+# Split arguments by new line
+IFS=$'\n'
+
 ##################################################
 # Process search directory
 ##################################################

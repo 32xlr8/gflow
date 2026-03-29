@@ -24,6 +24,12 @@
 # Purpose:  Block-specific Calibre configuration and flow steps
 ################################################################################
 
+gf_info "Loading block-specific Calibre steps ..."
+
+################################################################################
+# Flow options
+################################################################################
+
 # # Limit simultaneous tasks count
 # gf_set_task_options Dummy DRC LVS -group Heavy -parallel 1
 

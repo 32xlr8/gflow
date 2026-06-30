@@ -94,7 +94,7 @@ gf_add_tool_commands -ext runset "
     *lvsSourceDeviceFilterOptions: AB AE F G RC RE RG Q AC AD AF AH AG H I RB
     *lvsIgnorePorts: 1
     *lvsPowerNames: $(echo $POWER_NETS_CORE $POWER_NETS_OTHER)
-    *lvsGroundNames: $(echo $GROUND_NETS_OTHER $GROUND_NETS_OTHER)
+    *lvsGroundNames: $(echo $GROUND_NETS_CORE $GROUND_NETS_OTHER)
     *lvsRecognizeGates: NONE
     *lvsRecognizeGatesMixSubtypes: 1
     *lvsReduceSplitGates: 0

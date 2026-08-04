@@ -216,6 +216,13 @@ gf_create_step -name gconfig_cadence_mmmc_files '
 # Design-specific configuration (optional)
 gf_create_step -name gconfig_settings_common '
 
+    # # Block-specific voltage variants to use in file name patterns
+    # gconfig::add_section {
+    #     -views {* * 0p900v * * *} {$pvt_v {090}}
+    #     -views {* * 1p000v * * *} {$pvt_v {100}}
+    #     -views {* * 1p100v * * *} {$pvt_v {110}}
+    # }
+
     # # IO voltage variants to use in file name patterns
     # gconfig::add_section {
     #     -views {* ss 0p900v * * *} {$pvt_v {0p9v1p62v 0p9v1p62v1p62v}}

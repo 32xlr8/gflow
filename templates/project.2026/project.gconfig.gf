@@ -140,14 +140,19 @@ gf_create_step -name gconfig_project_settings '
 
         # Voltage variants to use in file name patterns
         # - See ./gflow/templates/project.2026/tools/print_gconfig_voltage_variants.sh to generate lines below
+        -views {* * 0p495v * * *} {$pvt_v {0p495v 0.495 0p495}}
         -views {* * 0p500v * * *} {$pvt_v {0p500v 0.500 0p500 0.50 0p50 0.5 0p5}}
         -views {* * 0p540v * * *} {$pvt_v {0p540v 0.540 0p540 0.54 0p54}}
         -views {* * 0p550v * * *} {$pvt_v {0p550v 0.550 0p550 0.55 0p55}}
+        -views {* * 0p585v * * *} {$pvt_v {0p585v 0.585 0p585}}
         -views {* * 0p600v * * *} {$pvt_v {0p600v 0.600 0p600 0.60 0p60 0.6 0p6}}
+        -views {* * 0p605v * * *} {$pvt_v {0p605v 0.605 0p605}}
         -views {* * 0p630v * * *} {$pvt_v {0p630v 0.630 0p630 0.63 0p63}}
+        -views {* * 0p650v * * *} {$pvt_v {0p650v 0.650 0p650 0.65 0p65}}
         -views {* * 0p660v * * *} {$pvt_v {0p660v 0.660 0p660 0.66 0p66}}
         -views {* * 0p675v * * *} {$pvt_v {0p675v 0.675 0p675}}
         -views {* * 0p700v * * *} {$pvt_v {0p700v 0.700 0p700 0.70 0p70 0.7 0p7}}
+        -views {* * 0p715v * * *} {$pvt_v {0p715v 0.715 0p715}}
         -views {* * 0p720v * * *} {$pvt_v {0p720v 0.720 0p720 0.72 0p72}}
         -views {* * 0p750v * * *} {$pvt_v {0p750v 0.750 0p750 0.75 0p75}}
         -views {* * 0p765v * * *} {$pvt_v {0p765v 0.765 0p765}}
@@ -156,11 +161,14 @@ gf_create_step -name gconfig_project_settings '
         -views {* * 0p810v * * *} {$pvt_v {0p810v 0.810 0p810 0.81 0p81}}
         -views {* * 0p825v * * *} {$pvt_v {0p825v 0.825 0p825}}
         -views {* * 0p850v * * *} {$pvt_v {0p850v 0.850 0p850 0.85 0p85}}
+        -views {* * 0p855v * * *} {$pvt_v {0p855v 0.855 0p855}}
         -views {* * 0p880v * * *} {$pvt_v {0p880v 0.880 0p880 0.88 0p88}}
         -views {* * 0p900v * * *} {$pvt_v {0p900v 0.900 0p900 0.90 0p90 0.9 0p9}}
         -views {* * 0p935v * * *} {$pvt_v {0p935v 0.935 0p935}}
+        -views {* * 0p950v * * *} {$pvt_v {0p950v 0.950 0p950 0.95 0p95}}
         -views {* * 0p990v * * *} {$pvt_v {0p990v 0.990 0p990 0.99 0p99}}
         -views {* * 1p000v * * *} {$pvt_v {1p000v 1.000 1p000 1.00 1p00 1.0 1p0 1}}
+        -views {* * 1p045v * * *} {$pvt_v {1p045v 1.045 1p045}}
         -views {* * 1p050v * * *} {$pvt_v {1p050v 1.050 1p050 1.05 1p05}}
         -views {* * 1p080v * * *} {$pvt_v {1p080v 1.080 1p080 1.08 1p08}}
         -views {* * 1p100v * * *} {$pvt_v {1p100v 1.100 1p100 1.10 1p10 1.1 1p1}}
@@ -171,7 +179,7 @@ gf_create_step -name gconfig_project_settings '
         -views {* * 1p320v * * *} {$pvt_v {1p320v 1.320 1p320 1.32 1p32}}
         -views {* * 1p400v * * *} {$pvt_v {1p400v 1.400 1p400 1.40 1p40 1.4 1p4}}
         -views {* * 1p540v * * *} {$pvt_v {1p540v 1.540 1p540 1.54 1p54}}
-
+        
         # Temperature variants to use in file name patterns
         -views {* * * m60 * *} {$pvt_t {-60 m60 n60 M60 N60}}
         -views {* * * m40 * *} {$pvt_t {-40 m40 n40 M60 N60}}

@@ -135,8 +135,8 @@ gf_create_step -name gconfig_project_settings '
 
         # Process variants to use in file name patterns
         -views {* tt * * * *} {$pvt_p {tt TT typ typical nominal nom}}
-        -views {* ss * * * *} {$pvt_p {ssgnp ssg ss SSGNP SSG SS slow worst wc wcs}}
-        -views {* ff * * * *} {$pvt_p {ffgnp ffg ff FFGNP FFG FF fast best bc bcs}}
+        -views {* ss * * * *} {$pvt_p {ssgnp ssg sspg ss SSGNP SSG SS slow worst wc wcs}}
+        -views {* ff * * * *} {$pvt_p {ffgnp ffg ffpg ff FFGNP FFG FF fast best bc bcs}}
 
         # Voltage variants to use in file name patterns
         # - See ./gflow/templates/project.2026/tools/print_gconfig_voltage_variants.sh to generate lines below
@@ -206,15 +206,15 @@ gf_create_step -name gconfig_project_settings '
         -views {* ff * 125 * *} {$pvt {ml leak}}
 
         # QRC variants to use in file name patterns
-        -views {* * * *   cb *} {$qrc {CMIN     bc   cb   cbest       cbest_CCBest        cbest_CCbest        cbest/Tech/cbest_CCbest}}
-        -views {* * * *  cbt *} {$qrc {              cbt  cbest_T     cbest_T_CCBest      cbest_CCbest_T      cbest/Tech/cbest_CCbest_T}}
-        -views {* * * *   cw *} {$qrc {CMAX     wc   cw   cworst      cworst_CCWorst      cworst_CCworst      cworst/Tech/cworst_CCworst}}
-        -views {* * * *  cwt *} {$qrc {              cwt  cworst_T    cworst_T_CCworst    cworst_CCworst_T    cworst/Tech/cworst_CCworst_T}}
-        -views {* * * *  rcb *} {$qrc {RCMIN         rcb  rcbest      rcbest_CCBest       rcbest_CCbest       rcbest/Tech/rcbest_CCbest}}
-        -views {* * * * rcbt *} {$qrc {              rcbt rcbest_T    rcbest_T_CCBest     rcbest_CCbest_T     rcbest/Tech/rcbest_CCbest_T}}
-        -views {* * * *  rcw *} {$qrc {RCMAX         rcw  rcworst     rcworst_CCWorst     rcworst_CCworst     rcworst/Tech/rcworst_CCworst}}
-        -views {* * * * rcwt *} {$qrc {              rcwt rcworst_T   rcworst_T_CCWorst   rcworst_CCworst_T   rcworst/Tech/rcworst_CCworst_T}}
-        -views {* * * *   ct *} {$qrc {RCTYP    nom  ct   typical     Typical             TYPICAL             typical/Tech/typical}}
+        -views {* * * *   cb *} {$qrc {cb    CMIN    bc   cbest       cbest_CCBest        cbest_CCbest        cbest/Tech/cbest_CCbest}}
+        -views {* * * *   cw *} {$qrc {cw    CMAX    wc   cworst      cworst_CCWorst      cworst_CCworst      cworst/Tech/cworst_CCworst}}
+        -views {* * * *  rcb *} {$qrc {rcb   RCMIN        rcbest      rcbest_CCBest       rcbest_CCbest       rcbest/Tech/rcbest_CCbest}}
+        -views {* * * *  rcw *} {$qrc {rcw   RCMAX        rcworst     rcworst_CCWorst     rcworst_CCworst     rcworst/Tech/rcworst_CCworst}}
+        -views {* * * *   ct *} {$qrc {ct    RCTYP   nom  typical     Typical             TYPICAL             typical/Tech/typical}}
+        -views {* * * *  cbt *} {$qrc {cbt                cbest_T     cbest_T_CCBest      cbest_CCbest_T      cbest/Tech/cbest_CCbest_T}}
+        -views {* * * *  cwt *} {$qrc {cwt                cworst_T    cworst_T_CCworst    cworst_CCworst_T    cworst/Tech/cworst_CCworst_T}}
+        -views {* * * * rcbt *} {$qrc {rcbt               rcbest_T    rcbest_T_CCBest     rcbest_CCbest_T     rcbest/Tech/rcbest_CCbest_T}}
+        -views {* * * * rcwt *} {$qrc {rcwt               rcworst_T   rcworst_T_CCWorst   rcworst_CCworst_T   rcworst/Tech/rcworst_CCworst_T}}
         
         # STA check variants to use in file name patterns
         -views {* * * * * s} {$check {s setup}}

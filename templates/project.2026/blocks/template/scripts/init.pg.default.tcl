@@ -212,7 +212,7 @@ set_db add_stripes_stacked_via_top_layer M3
 set_db add_stripes_skip_via_on_pin {pad block cover standardcell}
 set_db add_stripes_route_over_rows_only true
 set_db generate_special_via_rule_preference {VIA23_*}
-add_stripes \
+add_stripes -create_pins false \
     -layer M3 \
     -direction horizontal \
     -width 0.000 \
@@ -229,7 +229,7 @@ set_db add_stripes_skip_via_on_pin {pad block cover standardcell}
 set_db add_stripes_route_over_rows_only true
 set_db add_stripes_remove_floating_stapling true
 set_db generate_special_via_rule_preference {VIA12_* VIA23_* VIA34_*}
-add_stripes \
+add_stripes -create_pins false \
     -layer M3 \
     -direction vertical \
     -width 0.000 \
@@ -263,7 +263,7 @@ foreach area [gf_get_endcap_areas] {
         }
         set area [list $x1 [expr [lindex $area 1] - 0.1]  $x2 [expr [lindex $area 3] + 0.1]]
         create_marker -description "Endcap area for power stripes" -type "Endcap area" -bbox $area
-        add_stripes \
+        add_stripes -create_pins false \
             -number_of_sets 1 \
             -layer M5 \
             -width $spacing \
@@ -286,7 +286,7 @@ set_db add_stripes_skip_via_on_pin {pad cover standardcell}
 set_db add_stripes_route_over_rows_only false
 set_db add_stripes_orthogonal_only false
 set_db generate_special_via_rule_preference {VIA45_* VIA56_*}
-add_stripes \
+add_stripes -create_pins false \
     -layer M6 \
     -direction horizontal \
     -width 0.000 \
@@ -305,7 +305,7 @@ set_db add_stripes_stacked_via_top_layer M5
 set_db add_stripes_skip_via_on_pin {pad cover standardcell}
 set_db generate_special_via_rule_preference {VIA45_*}
 set_db add_stripes_route_over_rows_only false
-add_stripes \
+add_stripes -create_pins false \
     -layer M5 \
     -direction vertical \
     -width 0.000 \
@@ -321,7 +321,7 @@ set_db add_stripes_stacked_via_top_layer M6
 set_db generate_special_via_rule_preference {VIA56_*}
 set_db add_stripes_skip_via_on_pin {pad cover standardcell}
 set_db add_stripes_route_over_rows_only false
-add_stripes \
+add_stripes -create_pins false \
     -layer M6 \
     -direction horizontal \
     -width 0.000 \

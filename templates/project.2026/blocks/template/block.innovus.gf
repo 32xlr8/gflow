@@ -288,6 +288,7 @@ gf_create_step -name innovus_post_init_design_physical_mode '
 
     # Decap and filler cells
     <PLACEHOLDER>
+    # set_db add_fillers_no_single_site_gap true
     # set_db add_fillers_check_drc false
     # set_db add_fillers_with_drc false
     set_db add_fillers_preserve_user_order true

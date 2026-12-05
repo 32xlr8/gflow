@@ -172,7 +172,6 @@ if [ -z "$COMMANDS" ]; then
     exit 2
 
 else
-    echo "$COMMANDS"
     RESULT_HOST=$(echo "$COMMANDS" | sed -ne 's|^=1=||p' | tail -1)
     RESULT_SCORE=$(echo "$COMMANDS" | sed -ne 's|^=2=||p' | tail -1)
     RESULT_OPTIONS=$(echo "$COMMANDS" | sed -ne 's|^=3=||p' | tail -1)

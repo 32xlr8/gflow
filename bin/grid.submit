@@ -181,6 +181,6 @@ else
     trap "echo \"- \$(date '+%d.%m.%y %H:%M:%S') $USER@$RESULT_HOST $CPU $RAM $HOSTNAME:$$\" >> \"$LOG\"" EXIT
 
     # Run task on chosen host
-    echo "ssh $RESULT_OPTIONS $RESULT_HOST cd \"$PWD\"; $COMMAND"
-    echo "+ $(date '+%d.%m.%y %H:%M:%S') $USER@$RESULT_HOST $CPU $RAM $HOSTNAME:$$ $RESULT_SCORE $PWD" >> "$LOG" && ssh $RESULT_OPTIONS $RESULT_HOST "cd \"$PWD\"; $COMMAND"
+    echo "ssh -t $RESULT_OPTIONS $RESULT_HOST cd \"$PWD\"; $COMMAND"
+    echo "+ $(date '+%d.%m.%y %H:%M:%S') $USER@$RESULT_HOST $CPU $RAM $HOSTNAME:$$ $RESULT_SCORE $PWD" >> "$LOG" && ssh -t $RESULT_OPTIONS $RESULT_HOST "cd \"$PWD\"; $COMMAND"
 fi

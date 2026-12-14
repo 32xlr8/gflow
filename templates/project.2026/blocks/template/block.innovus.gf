@@ -1111,29 +1111,28 @@ gf_create_step -name innovus_procs_interactive_design '
         }
     }
 
-    # External script for ports initialization
-    proc gf_init_ports {} {
-        gf_reset_ports
-    
-        # Source script
-        set script [join {`$INNOVUS_INIT_PORTS_SCRIPT -optional`}]
+    # Copy and source script
+    proc gf_copy_and_source {script} {
         if {[file exists $script]} {
-            puts "\033\[32;42m \033\[0m Sourcing $script ..."
-            source $script
+            set script_copy "./in/${::TASK_NAME}.[clock format [clock seconds] -format {%Y-%m-%d_%H-%M-%S}].[lindex [info level 1] 0].tcl"
+            exec cp $script $script_copy
+
+            puts "\033\[32;42m \033\[0m Sourcing $script_copy (copy of $script) ..."
+            source $script_copy
         } else {
             puts "\033\[31;41m \033\[0m Script $script not found"
         }
     }
 
+    # External script for ports initialization
+    proc gf_init_ports {} {
+        gf_reset_ports
+        gf_copy_and_source [join {`$INNOVUS_INIT_PORTS_SCRIPT -optional`}]
+    }
+
     # External power grid creation script
     proc gf_init_power_grid {} {
-        set script [join {`$INNOVUS_INIT_POWER_GRID_SCRIPT`}]
-        if {[file exists $script]} {
-            puts "\033\[32;42m \033\[0m Sourcing $script ..."
-            source $script
-        } else {
-            puts "\033\[31;41m \033\[0m Script $script not found"
-        }
+        gf_copy_and_source [join {`$INNOVUS_INIT_POWER_GRID_SCRIPT`}]
     }
 
     # External flip chip routing script

@@ -1092,25 +1092,6 @@ gf_create_step -name innovus_post_assemble '
 # Floorplan automation procedures
 gf_create_step -name innovus_procs_interactive_design '
 
-    # Show external scripts
-    proc gf_show_scripts {} {
-        puts ""
-        if {[llength [set scripts [glob -nocomplain ../../../../../template/scripts/*.tcl]]]} {
-            puts "Template scripts\n"
-            foreach script [lsort $scripts] {
-                puts "\033\[33;43m \033\[0m source $script"
-            }
-            puts ""
-        }
-        if {[llength [set scripts [glob -nocomplain ../../../../scripts/*.tcl]]]} {
-            puts "Block scripts\n"
-            foreach script [lsort $scripts] {
-                puts "\033\[32;42m \033\[0m source $script"
-            }
-            puts ""
-        }
-    }
-
     # Copy and source script
     proc gf_copy_and_source {script} {
         if {[file exists $script]} {
@@ -1121,6 +1102,25 @@ gf_create_step -name innovus_procs_interactive_design '
             source $script_copy
         } else {
             puts "\033\[31;41m \033\[0m Script $script not found"
+        }
+    }
+
+    # Show external scripts
+    proc gf_show_scripts {} {
+        puts ""
+        if {[llength [set scripts [glob -nocomplain ../../../../../template/scripts/*.tcl]]]} {
+            puts "Template scripts\n"
+            foreach script [lsort $scripts] {
+                puts "\033\[33;43m \033\[0m gf_copy_and_source $script"
+            }
+            puts ""
+        }
+        if {[llength [set scripts [glob -nocomplain ../../../../scripts/*.tcl]]]} {
+            puts "Block scripts\n"
+            foreach script [lsort $scripts] {
+                puts "\033\[32;42m \033\[0m gf_copy_and_source $script"
+            }
+            puts ""
         }
     }
 

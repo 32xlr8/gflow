@@ -182,7 +182,7 @@ gf_create_step -name gconfig_project_settings '
         
         # Temperature variants to use in file name patterns
         -views {* * * m60 * *} {$pvt_t {-60 m60 n60 M60 N60}}
-        -views {* * * m40 * *} {$pvt_t {-40 m40 n40 M60 N60}}
+        -views {* * * m40 * *} {$pvt_t {-40 m40 n40 M40 N40}}
         -views {* * *   0 * *} {$pvt_t {0 00 000}}
         -views {* * *  25 * *} {$pvt_t {25 025}}
         -views {* * *  85 * *} {$pvt_t {85 085}}

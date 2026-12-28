@@ -36,11 +36,11 @@ This document provides a comprehensive history of releases for Generic Flow (gfl
 
 ---
 
-## [5.6.1] - 2026-03-29
+## [5.6.2 ] - 2026-03-29
 
 ### Added
 - Incremental template support (`blocks/template.incr/`)
-- Headers updated to 5.6.1 across all templates
+- Headers updated to 5.6.2  across all templates
 
 ### Fixed
 - Bug: "Argument list too long" error (in `bin/gflow`)
@@ -210,7 +210,7 @@ This document provides a comprehensive history of releases for Generic Flow (gfl
 | Version | Date | Key Highlights |
 |---------|------|----------------|
 | 5.6.2 | 2026-12-28 | README.md overhaul, gconfig qrc options, SSH Grid fixes, voltage variants |
-| 5.6.1 | 2026-03-29 | Incremental template, bug fixes, Tempus derates |
+| 5.6.2  | 2026-03-29 | Incremental template, bug fixes, Tempus derates |
 | 5.5.4 | 2025-12-31 | ECO DB, DEF in Tempus STA, Git integration |
 | 5.5.3 | 2025-10-18 | Bash data-in flow, Tempus split, SSH Grid |
 | 5.5.2 | 2025-02-15 | Power view, history tasks, local floorplan |

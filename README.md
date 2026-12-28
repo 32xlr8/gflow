@@ -1,4 +1,4 @@
-# Generic Flow v5.6.1 (March 2026)
+# Generic Flow v5.6.2 (December 2026)
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
@@ -480,7 +480,7 @@ See `templates/project.2026/README.md` for details.
 ## License
 
 ```
-Generic Flow v5.6.1 (March 2026)
+Generic Flow v5.6.2 (December 2026)
 
 Copyright 2011-2026 Gennady Kirpichev
 

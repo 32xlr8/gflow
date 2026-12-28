@@ -1,0 +1,193 @@
+# Generic Flow Demo Templates v5.6.1
+
+This directory contains self-explained flow scripts that demonstrate various Generic Flow functionality.
+
+## Directory Structure
+
+```
+templates/demo.2026/
+├── 01-shell/      # Shell commands demo
+├── 02-script/     # External script execution demo
+├── 03-status/     # Task status monitoring demo
+├── 04-mother/     # Mother-daughter task dependencies demo
+├── 05-wait/       # Task waiting with variables demo
+├── 06-use/        # Flow data sharing demo
+├── 07-flow/       # Combined sub-flows demo
+└── 08-gconfig/    # Generic Config MMMC demo
+```
+
+## Demos Overview
+
+### 01-shell: Shell Commands Demo
+Demonstrates running shell commands in tasks.
+
+**Flow:** `01-shell/shell.gf`
+- Runs `tree` to show directory structure
+- Opens interactive bash shell
+
+**Task:** `Command`
+
+### 02-script: External Script Execution
+Demonstrates executing external shell scripts from tasks.
+
+**Flow:** `02-script/script.gf`
+- Executes `scripts/$TASK_NAME.sh`
+- Uses `gf_add_tool_commands` to create script files
+
+**Task:** `Script`
+
+### 03-status: Task Status Monitoring
+Demonstrates task status monitoring with automatic log parsing.
+
+**Flow:** `03-status/status.gf`
+
+**Failed Task (`Fail`):**
+- Shows how to mark failed tasks
+- Uses `gf_add_failed_marks` to detect failure patterns
+
+**Successful Task (`Success`):**
+- Uses `gf_add_success_marks` to detect success patterns
+- Uses `gf_add_status_marks` for custom status detection
+
+**Files:**
+- `Success.log` - Example success log
+- `Failed.log` - Example failed task log
+
+### 04-mother: Mother-Daughter Dependencies
+Demonstrates simple task dependencies.
+
+**Flow:** `04-mother/mother.gf`
+
+**Tasks:**
+- `Mother` - Parent task
+- `Daughter` - Child task with `-mother Mother` option
+
+**Features:**
+- `MOTHER_TASK_NAME` environment variable for parent task name
+- Automatic dependency management
+
+### 05-wait: Complex Task Dependencies
+Demonstrates advanced task dependency patterns.
+
+**Flow:** `05-wait/parents.gf`
+
+**Tasks:**
+- `Root` - Initial task that starts the flow
+- `Mother` - Waits for Root (parallel)
+- `Father` - Waits for Root (parallel)
+- `Daughter` - Waits for both Mother and Father (sequential)
+
+**Features:**
+- `gf_wait_task` - Wait for task completion
+- `gf_want_task` - Wait and capture task name in variable
+- Multiple mother tasks per child
+
+### 06-use: Flow Data Sharing
+Demonstrates how flows can share data.
+
+**Flows:**
+- `06-use/create.gf` - Creates output data
+- `06-use/use.gf` - Uses data from another flow
+
+**Tasks:**
+- `Data` (create flow) - Creates `./out/Data.dat`
+- `Use` (use flow) - Selects and uses data files
+
+**Features:**
+- `gf_choose_file_dir_task` - Interactive file selection
+- `-files` option for file patterns
+- `-tasks` option for active task selection
+- `-active` option to wait for running tasks
+- `gf_want_task -exact` - Wait for specific task
+
+### 07-flow: Combined Sub-Flows
+Demonstrates composing multiple sub-flows.
+
+**Flow:** `07-flow/flow.gf`
+- Sources `genus.syn.gf`
+- Sources `innovus.impl.gf`
+- Sources `tempus.eco.gf`
+
+**Sub-Flows:**
+
+**Genus Synthesis (`genus.syn.gf`):**
+- `Elaborate` → `SynGen` → `SynMap` → `SynOpt`
+- Chain of synthesis steps
+- Uses `$MOTHER_TASK_NAME` for dependencies
+
+**Innovus Implementation (`innovus.impl.gf`):**
+- `Place` → `Clock` → `Route` → `PostR`
+- Takes netlist from SynOpt task
+
+**Tempus ECO (`tempus.eco.gf`):**
+- Sources `tempus.sta.gf`
+- `TSO` (Timing Signoff Optimization)
+- `ECO` (Engineering Change Order)
+- Uses task variables from dependent flows
+
+**Tempus STA (`tempus.sta.gf`):**
+- `Init` → `Extraction` → `STA`
+- Interactive database selection
+- Conditional dummy fill GDS usage
+
+**Voltus PGV (`voltus.pgv.gf`):**
+- `TechPGV`, `CellsPGV`, `MacroPGV`
+- Power grid verification steps
+
+**Voltus Rail (`voltus.rail.gf`):**
+- `Init` → `Extraction` → `StaticPower`/`DynamicPower` → `StaticRail`/`DynamicRail`
+- Power analysis with rail analysis
+
+**Calibre Physical (`calibre.phys.gf`):**
+- `StreamOut` → `Dummy` → `DRC` → `LVS`
+- Physical signoff flow
+
+**Features:**
+- `gf_source` - Include sub-flows
+- `gf_get_task_dir` - Get task directory and variable
+- `gf_want_task -variable` - Capture task name for use in another flow
+
+### 08-gconfig: Generic Config MMMC Demo
+Demonstrates Generic Config for MMMC (Multiple Mode Multiple Corner) configuration.
+
+**Flows:**
+- `gconfig.default.gf` - Basic MMMC configuration
+- `gconfig.low_power.gf` - Low power with power domains
+- `gconfig.incorrect.gf` - Error debug example
+
+**Configuration Steps (`steps.gf`):**
+- `init_variables` - Define file name substitution variables
+- `init_files` - Define file collections (lib, sdc, qrc)
+
+**Features:**
+- `gf_source steps.gf` - Share configuration steps
+- `gf_add_tool_commands` - Generate TCL scripts
+- `gconfig::get_mmmc_commands` - Generate MMMC TCL commands
+- `gconfig::add_power_domain_timing_conditions` - Low power support
+
+## Running Demos
+
+```bash
+# From demos directory
+git clone https://github.com/32xlr8/gflow.git
+cd gflow/templates/demo.2026/
+
+# Run any demo (cd into subdirectory first)
+cd ./01-shell && ./shell.gf
+cd ./02-script && ./script.gf
+cd ./03-status && ./status.gf
+cd ./04-mother && ./mother.gf
+cd ./05-wait && ./parents.gf
+cd ./06-use && ./create.gf
+cd ./06-use && ./use.gf
+cd ./07-flow && ./flow.gf
+cd ./08-gconfig && ./gconfig.default.gf
+```
+
+## Notes
+
+- All demo flows are self-explained with inline comments
+- Tasks prompt for user input using `read` command
+- Log parsing patterns can be customized with `gf_add_*_marks`
+- Task variables can be shared using `gf_want_task -variable`
+- Sub-flows can be combined using `gf_source` and `gf_get_task_dir`

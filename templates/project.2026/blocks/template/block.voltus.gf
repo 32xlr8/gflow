@@ -1,5 +1,5 @@
 ################################################################################
-# Generic Flow v5.6.1 (March 2026)
+# Generic Flow v5.6.2 (December 2026)
 ################################################################################
 #
 # Copyright 2011-2026 Gennady Kirpichev
@@ -520,7 +520,9 @@ gf_create_step -name voltus_run_report_rail_static '
     set VOLTUS_EM_RULES [join {`$VOLTUS_ICT_EM_MODELS -optional`}]
     if {$VOLTUS_EM_RULES == ""} {
         set VOLTUS_EM_RULES [join {`$VOLTUS_EM_MODELS -optional`}]
-        if {$VOLTUS_EM_RULES != ""} {
+        if {$VOLTUS_EM_RULES == ""} {
+            set VOLTUS_EM_OPTION ""
+        } else {
             set VOLTUS_EM_OPTION "-em_models"
         }
     }
@@ -537,7 +539,6 @@ gf_create_step -name voltus_run_report_rail_static '
             -process_techgen_em_rules false \
             -em_temperature $EM_TEMPERATURE \
             -em_threshold $EM_THRESHOLD \
-            $VOLTUS_EM_OPTION $VOLTUS_EM_RULES \
             -lifetime $EM_LIFE_TIME \
         -enable_manufacturing_effects true \
         -enable_rlrp_analysis true \
@@ -553,7 +554,10 @@ gf_create_step -name voltus_run_report_rail_static '
             -accuracy hd
 
         # # Alternative options
+            # -em_peak_analysis true \
+            #     -process_techgen_em_rules true \
             # -process_techgen_em_rules true \
+            # $VOLTUS_EM_OPTION $VOLTUS_EM_RULES \
 
     # Power nets settings
     foreach {net value} $VOLTUS_POWER_NETS_PAIRS {

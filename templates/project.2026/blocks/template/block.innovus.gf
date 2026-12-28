@@ -1,5 +1,5 @@
 ################################################################################
-# Generic Flow v5.6.1 (March 2026)
+# Generic Flow v5.6.2 (December 2026)
 ################################################################################
 #
 # Copyright 2011-2026 Gennady Kirpichev
@@ -288,6 +288,7 @@ gf_create_step -name innovus_post_init_design_physical_mode '
 
     # Decap and filler cells
     <PLACEHOLDER>
+    # set_db add_fillers_no_single_site_gap true
     # set_db add_fillers_check_drc false
     # set_db add_fillers_with_drc false
     set_db add_fillers_preserve_user_order true
@@ -1091,20 +1092,33 @@ gf_create_step -name innovus_post_assemble '
 # Floorplan automation procedures
 gf_create_step -name innovus_procs_interactive_design '
 
+    # Copy and source script
+    proc gf_copy_and_source {script} {
+        if {[file exists $script]} {
+            set script_copy "./in/${::TASK_NAME}.[clock format [clock seconds] -format {%Y-%m-%d_%H-%M-%S}].[lindex [info level 1] 0].tcl"
+            exec cp $script $script_copy
+
+            puts "\033\[32;42m \033\[0m Sourcing $script_copy (copy of $script) ..."
+            source $script_copy
+        } else {
+            puts "\033\[31;41m \033\[0m Script $script not found"
+        }
+    }
+
     # Show external scripts
     proc gf_show_scripts {} {
         puts ""
         if {[llength [set scripts [glob -nocomplain ../../../../../template/scripts/*.tcl]]]} {
             puts "Template scripts\n"
             foreach script [lsort $scripts] {
-                puts "\033\[33;43m \033\[0m source $script"
+                puts "\033\[33;43m \033\[0m gf_copy_and_source $script"
             }
             puts ""
         }
         if {[llength [set scripts [glob -nocomplain ../../../../scripts/*.tcl]]]} {
             puts "Block scripts\n"
             foreach script [lsort $scripts] {
-                puts "\033\[32;42m \033\[0m source $script"
+                puts "\033\[32;42m \033\[0m gf_copy_and_source $script"
             }
             puts ""
         }
@@ -1113,26 +1127,12 @@ gf_create_step -name innovus_procs_interactive_design '
     # External script for ports initialization
     proc gf_init_ports {} {
         gf_reset_ports
-    
-        # Source script
-        set script [join {`$INNOVUS_INIT_PORTS_SCRIPT -optional`}]
-        if {[file exists $script]} {
-            puts "\033\[32;42m \033\[0m Sourcing $script ..."
-            source $script
-        } else {
-            puts "\033\[31;41m \033\[0m Script $script not found"
-        }
+        gf_copy_and_source [join {`$INNOVUS_INIT_PORTS_SCRIPT -optional`}]
     }
 
     # External power grid creation script
     proc gf_init_power_grid {} {
-        set script [join {`$INNOVUS_INIT_POWER_GRID_SCRIPT`}]
-        if {[file exists $script]} {
-            puts "\033\[32;42m \033\[0m Sourcing $script ..."
-            source $script
-        } else {
-            puts "\033\[31;41m \033\[0m Script $script not found"
-        }
+        gf_copy_and_source [join {`$INNOVUS_INIT_POWER_GRID_SCRIPT`}]
     }
 
     # External flip chip routing script

@@ -1,5 +1,5 @@
 ################################################################################
-# Generic Flow v5.6.1 (March 2026)
+# Generic Flow v5.6.2 (December 2026)
 ################################################################################
 #
 # Copyright 2011-2026 Gennady Kirpichev
@@ -216,6 +216,13 @@ gf_create_step -name gconfig_cadence_mmmc_files '
 # Design-specific configuration (optional)
 gf_create_step -name gconfig_settings_common '
 
+    # # Block-specific voltage variants to use in file name patterns
+    # gconfig::add_section {
+    #     -views {* * 0p900v * * *} {$pvt_v {090}}
+    #     -views {* * 1p000v * * *} {$pvt_v {100}}
+    #     -views {* * 1p100v * * *} {$pvt_v {110}}
+    # }
+
     # # IO voltage variants to use in file name patterns
     # gconfig::add_section {
     #     -views {* ss 0p900v * * *} {$pvt_v {0p9v1p62v 0p9v1p62v1p62v}}
@@ -311,6 +318,10 @@ INNOVUS_ROUTE_FLIPCHIP_SCRIPT='../../../../scripts/route.flipchip.tcl'
 # INNOVUS_NETLIST_FILES='../../../../data/DESIGN_NAME.*.v'
 # INNOVUS_NETLIST_FILES='../../../genus.fe.0000/out/SynMap.v'
 # INNOVUS_NETLIST_FILES='../../../genus.fe.0000/out/SynOpt.v'
+
+# # MMMC configuration for implementation (optional, will be crated if empty)
+# INNOVUS_MMMC_FILE='../../../../data/*.mmmc.tcl'
+# INNOVUS_OCV_FILE='../../../../data/*.ocv.tcl'
 
 # # Scan chains definition DEF file (required for DFT)
 # INNOVUS_SCANDEF_FILE='../../../../data/DESIGN_NAME.*.scandef'

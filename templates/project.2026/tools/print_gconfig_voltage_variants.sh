@@ -1,7 +1,7 @@
 #!/usr/bin/perl
 
 ################################################################################
-# Generic Flow v5.6.1 (March 2026)
+# Generic Flow v5.6.2 (December 2026)
 ################################################################################
 #
 # Copyright 2011-2026 Gennady Kirpichev
@@ -24,6 +24,7 @@
 ################################################################################
 # Filename: templates/project.2026/tools/print_gconfig_voltage_variants.sh
 # Purpose:  Print voltage variants for gconfig
+# Usage:    ./print_gconfig_voltage_variants.sh [<voltage1> ...]
 ################################################################################
 
 my %voltages = ();
@@ -49,19 +50,29 @@ sub add_voltages {
     add_voltage(1.1*$value);
 }
 
-add_voltage(0.5); add_voltage(0.55); add_voltage(0.6);
-add_voltages(0.6);
-add_voltages(0.7);
-add_voltages(0.75);
-add_voltages(0.8);
-add_voltages(0.85);
-add_voltages(0.9);
-add_voltage(0.9); add_voltage(1.0); add_voltage(1.05);
-add_voltages(1.0);
-add_voltages(1.1);
-add_voltages(1.2);
-add_voltage(1.1); add_voltage(1.2); add_voltage(1.3);
-add_voltages(1.4);
+# Command line voltages
+if ($#ARGV >= 0) {
+    add_voltages($_) foreach (@ARGV);
+
+# Pre-defined voltages
+} else {
+    add_voltage(0.5); add_voltage(0.55); add_voltage(0.6);
+    add_voltages(0.55);
+    add_voltages(0.6);
+    add_voltages(0.65);
+    add_voltages(0.7);
+    add_voltages(0.75);
+    add_voltages(0.8);
+    add_voltages(0.85);
+    add_voltages(0.9);
+    add_voltages(0.95);
+    add_voltage(0.9); add_voltage(1.0); add_voltage(1.05);
+    add_voltages(1.0);
+    add_voltages(1.1);
+    add_voltages(1.2);
+    add_voltage(1.1); add_voltage(1.2); add_voltage(1.3);
+    add_voltages(1.4);
+}
 
 foreach my $name (sort keys %voltages) {
     print "$voltages{$name}\n";

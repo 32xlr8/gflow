@@ -1,7 +1,7 @@
 #!../../gflow/bin/gflow
 
 ################################################################################
-# Generic Flow v5.6.1 (March 2026)
+# Generic Flow v5.6.2 (December 2026)
 ################################################################################
 #
 # Copyright 2011-2026 Gennady Kirpichev
@@ -87,6 +87,8 @@ gf_add_tool_commands '
     set CPF_FILE {`$CPF_FILE -optional`}
     set UPF_FILE {`$UPF_FILE -optional`}
     set FLOORPLAN_FILE {`$INNOVUS_FLOORPLAN_FILE`}
+    set MMMC_FILE {`$INNOVUS_MMMC_FILE -optional`}
+    set OCV_FILE {`$INNOVUS_OCV_FILE -optional`}
     set DESIGN_NAME {`$DESIGN_NAME`}
     set POWER_NETS {`$POWER_NETS_CORE` `$POWER_NETS_OTHER -optional`}
     set GROUND_NETS {`$GROUND_NETS_CORE` `$GROUND_NETS_OTHER -optional`}
@@ -220,8 +222,20 @@ gf_add_tool_commands '
 
     # Generate timing configuration
     try {
-        gconfig::get_ocv_commands -views $MMMC_VIEWS -dump_to_file ./in/$TASK_NAME.ocv.tcl
-        gconfig::get_mmmc_commands -views $MMMC_VIEWS -dump_to_file ./in/$TASK_NAME.mmmc.tcl
+
+        # OCV script
+        if {$OCV_FILE == ""} {
+            gconfig::get_ocv_commands -views $MMMC_VIEWS -dump_to_file ./in/$TASK_NAME.ocv.tcl
+        } else {
+            exec cp $OCV_FILE ./in/$TASK_NAME.ocv.tcl
+        }
+
+        # MMMC script
+        if {$MMMC_FILE == ""} {
+            gconfig::get_mmmc_commands -views $MMMC_VIEWS -dump_to_file ./in/$TASK_NAME.mmmc.tcl
+        } else {
+            exec cp $MMMC_FILE ./in/$TASK_NAME.mmmc.tcl
+        }
 
     # Suspend on error
     } on error {result options} {

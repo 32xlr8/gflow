@@ -1,0 +1,501 @@
+# Generic Flow v5.6.1 (March 2026)
+
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+
+Generic Flow is a bash-based task scheduling and automation framework designed for Linux environments, with a strong focus on ASIC design flows. It provides a powerful system for defining, scheduling, and running complex workflows with automatic dependency management, directory structure creation, and flow snapshots.
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Key Features](#key-features)
+- [Architecture](#architecture)
+- [Quick Start](#quick-start)
+- [Core Concepts](#core-concepts)
+- [Task Definition](#task-definition)
+- [Task Dependencies](#task-dependencies)
+- [Flow Execution](#flow-execution)
+- [Utility Scripts](#utility-scripts)
+- [Configuration](#configuration)
+- [Demo Scripts](#demo-scripts)
+- [Project Template](#project-template)
+- [License](#license)
+
+## Overview
+
+Generic Flow (gflow) is a task automation framework that:
+
+- Executes Linux bash scripts as tasks
+- Manages task dependencies and scheduling
+- Automatically creates directory structures for each run
+- Creates snapshots of flow scripts for reproducibility
+- Supports multiple execution modes (local, grid, SGE, LSF)
+- Provides utilities for file management, disk usage, and search operations
+
+## Key Features
+
+### Task Scheduling and Dependencies
+
+- **Automatic dependency management**: Define task relationships with mother-child dependencies
+- **Parallel execution**: Tasks run in parallel by default
+- **Sequential grouping**: Group tasks for sequential execution when needed
+- **Flexible scheduling**: Support for local, SSH grid, SGE, and LSF execution modes
+
+### Directory Structure
+
+- **Automatic run directories**: Creates unique run directories for each flow execution
+- **Task isolation**: Each task runs in its own directory with symlinks to project data
+- **Environment setup**: Pre-defined environment variables for task context
+- **Flow snapshots**: Automatically saves flow script snapshots for reproducibility
+
+### Scripting Framework
+
+- **Bash-based**: Uses bash for task commands
+- **TCL integration**: Generic Config toolkit for MMMC/OCV configuration
+- **Flow composition**: Source and compose multiple flow scripts
+- **Interactive prompts**: User prompts for flow control and options
+
+## Help and Documentation
+
+### Help Options
+
+```bash
+# Show help with optional filters
+gflow -help [<filter>]
+
+# Show help and script content with optional filters
+gflow -info <script> [<filter>]
+
+# Example: Show help for variables
+gflow -help variables
+```
+
+### Key Commands
+
+```bash
+# Task management
+gf_create_task -name <name> [-mother <task>] [-cpu N] [-mem N]
+gf_set_task_command 'command'
+gf_submit_task
+
+# Flow control
+gf_source <script>
+gf_set_flow_options [-local|-grid|-sge|-lsf] [options]
+gf_get_task_dir <task> -variable <name>
+
+# Dependencies
+gf_want_task <task> -variable <name>
+gf_wait_task <task>
+
+# Status
+gf_info "message"
+gf_warning "message"
+gf_error "message"
+gf_fatal "message"
+```
+
+## Architecture
+
+```
+gflow/
+├── bin/
+│   ├── gflow              # Main flow scheduler (bash)
+│   ├── gconfig.tcl        # Generic Config TCL toolkit
+│   ├── disk_usage         # Disk usage reporting utility
+│   ├── relink_files       # Symlink repair utility
+│   ├── search_files       # File search and repair utility
+│   ├── search_cells       # Cell search utility
+│   ├── trace_timing.tcl   # Timing trace utility
+│   ├── grid.submit        # Grid submission script
+│   ├── grid.status        # Grid status utility
+│   └── less_colored       # Colored file viewer
+├── integration/           # Shell and editor integration
+│   ├── bashrc.*           # Bash shell integration
+│   ├── nedit.rc           # NEdit editor configuration
+│   └── gnome-terminal.xml # Terminal profiles
+└── templates/
+    ├── project.2026/      # Full ASIC project template
+    └── demo.2026/         # Demo examples
+```
+
+## Quick Start
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/32xlr8/gflow.git
+
+# Make the main script executable
+chmod +x gflow/bin/gflow
+
+# OPTIONAL: Add to PATH environment
+export PATH="/path/to/gflow/bin:$PATH"
+```
+
+### Running a Flow
+
+Create a simple flow script (`my_flow.gf`):
+
+```bash
+#!/bin/gflow
+
+# Define a task
+gf_create_task -name Task1
+
+# Set task command
+gf_set_task_command '
+    echo "Starting Task1"
+    date
+'
+
+# Submit the task
+gf_submit_task
+
+# Define another task with dependency
+gf_create_task -name Task2
+gf_set_task_command '
+    echo "Task2 waits for Task1"
+    date
+'
+
+# Set dependency
+gf_set_task_options Task2 -mother Task1
+
+# Submit the task
+gf_submit_task
+```
+
+Run the flow:
+
+```bash
+./my_flow.gf
+```
+
+## Core Concepts
+
+### Tasks
+
+Tasks are the fundamental units of work in Generic Flow. Each task:
+
+- Has a unique name
+- Runs in its own directory
+- Has access to project-wide directories via symlinks
+- Can depend on other tasks (mother tasks)
+- Produces logs, reports, and output files
+
+### Flows
+
+A flow is a script that defines and executes tasks. Flows:
+
+- Are bash scripts starting with `#!/bin/gflow`
+- Can source other flow scripts
+- Can include task selection prompts
+- Support conditional execution based on user input
+
+### Tasks Directory Structure
+
+When a task runs, it executes from:
+
+```
+$GF_RUN_DIR/tasks/$TASK_NAME/
+```
+
+Where:
+- `$GF_RUN_DIR` = `./my_flow/` (run directory)
+- `$TASK_NAME` = `Task1`, `Task2`, `...` (current task name)
+
+### Environment Variables
+
+| Variable | Description |
+|----------|-------------|
+| `$GF_RUN_DIR` | Run directory path |
+| `$GF_WORK_DIR` | Working directory |
+| `$GF_RUN_NAME` | Run name |
+| `$GF_RUN_INDEX` | Unique run index |
+| `$TASK_NAME` | Current task name |
+
+## Task Definition
+
+### Basic Task
+
+```bash
+# Create a task with a name
+gf_create_task -name MyTask
+
+# Set the task command
+gf_set_task_command '
+    echo "Hello from task"
+    date > output.txt
+'
+
+# Submit the task to the flow
+gf_submit_task
+```
+
+### Task Options
+
+```bash
+# Set task options
+gf_set_task_options MyTask \
+    -cpu 4 \
+    -mem 8 \
+    -group MyGroup \
+    -parallel 1
+```
+
+### Conditional Task Execution
+
+```bash
+# Prompt user for task execution
+gf_choose -keep -variable RUN_TASK -keys YN -prompt "Run task? (Y/N)"
+
+if [ "$RUN_TASK" == "Y" ]; then
+    gf_create_task -name MyTask
+    gf_set_task_command 'echo "Running task"'
+    gf_submit_task
+fi
+```
+
+## Task Dependencies
+
+### Mother-Child Dependencies
+
+```bash
+# Task2 waits for Task1
+gf_create_task -name Task1
+gf_set_task_command 'echo "Task1 running"'
+gf_submit_task
+
+gf_create_task -name Task2 -mother Task1
+gf_set_task_command 'echo "Task2 running after Task1"'
+gf_submit_task
+```
+
+### Multiple Dependencies
+
+```bash
+# Task3 waits for Task1 and Task2
+gf_create_task -name Task3
+gf_want_task Task1 -variable PARENT1
+gf_want_task Task2 -variable PARENT2
+gf_set_task_command 'echo "Task3 running after Task1 and Task2"'
+gf_submit_task
+```
+
+### Wait for Last Mother
+
+```bash
+# Task waits for the last execution of mother task
+gf_create_task -name Task4 -mother_last
+gf_set_task_command 'echo "Task3 running after last Task4"'
+gf_submit_task
+```
+
+### Grouping for Sequential Execution
+
+```bash
+
+# Tasks in the same group run sequentially
+gf_set_task_options Task5 Task6 -group MyGroup -parallel 1
+
+gf_create_task -name Task5
+gf_set_task_command 'echo "Task5 running in group MyGroup"'
+gf_submit_task
+
+gf_create_task -name Task6
+gf_set_task_command 'echo "Task6 running in group MyGroup"'
+gf_submit_task
+
+```
+
+## Flow Execution
+
+### Execution Modes
+
+```bash
+# Local execution (default)
+gf_set_flow_options -local
+
+# SSH Grid execution
+gf_set_flow_options -grid -grid_command "grid.submit $CPU $MEM \"command\" config.grid queue.grid"
+
+# SGE execution
+gf_set_flow_options -sge -sge_options "-q all.q -pe servers 4"
+
+# LSF execution
+gf_set_flow_options -lsf -lsf_options "-n 4 -R rusage[mem=8000]"
+```
+
+### Flow Options
+
+```bash
+# Set run directory
+gf_set_flow_options -dir ./work_$USER
+
+# Create new run directory each day
+gf_set_flow_options -today
+
+# Raise window when done
+gf_set_flow_options -raise
+
+# Verbose logs
+gf_set_flow_options -verbose
+```
+
+### Flow Commands
+
+```bash
+# Source another flow script
+gf_source my_subflow.gf
+
+# Get task directory for use in another flow
+gf_get_task_dir TaskName -variable VAR_NAME
+
+# Submit current flow
+gf_submit_flow
+```
+
+### Generic Flow SSH Grid Setup
+
+Generic Flow can use a custom grid distribution system based on SSH. To enable grid execution, all machines should be accessible by SSH without password authentication.
+
+1. **Create `config.grid`** (see `templates/config.grid`):
+   ```
+   * SSH_HOST NAME CPU RAM LOAD_OFFSET [SSH_OPTIONS]
+   * 127.0.0.1 ssh-host01 32 512 +0.000 -p 22 -X
+   ```
+
+2. **Create `queue.grid`** (see `templates/queue.grid`):
+   ```bash
+   touch queue.grid && chmod a+w queue.grid
+   ```
+
+3. **Submit tasks to grid**:
+   ```bash
+   GRID_BASE_COMMAND='grid.submit ${GF_TASK_CPU} ${GF_TASK_MEM} "${GF_TASK_COMMAND}"'
+   gf_set_flow_options -grid -grid_command "${GRID_BASE_COMMAND} config.grid queue.grid"
+   ```
+
+### Grid Status
+
+Monitor grid tasks using `grid.status`:
+```bash
+grid.status config.grid queue.grid
+```
+
+The grid system automatically:
+- Selects the least loaded host based on CPU/RAM usage
+- Tracks running tasks and resources
+- Releases resources when tasks complete
+
+
+## Utility Scripts
+
+### disk_usage
+
+Report disk usage of directories:
+
+```bash
+# Report disk usage
+disk_usage <directory>
+
+# With options
+disk_usage -in /path -threshold 10 -depth 3
+```
+
+### relink_files
+
+Repair broken symlinks:
+
+```bash
+# List broken symlinks
+relink_files <target_dir>
+
+# Repair symlinks
+relink_files <search_dir> <target_dir>
+```
+
+### search_files
+
+Search for files and repair paths in scripts:
+
+```bash
+# Search for files
+search_files <directory> -f file1 file2
+
+# Repair files in script
+search_files <directory> -s script.gf -w repaired_script.gf
+```
+
+### search_cells
+
+Search for cells in library files:
+
+```bash
+# Search for cells
+search_cells -lib file1.lib file2.lib -cell cell1 cell2
+```
+
+### trace_timing.tcl
+
+Trace timing paths in TCL:
+
+```tcl
+source trace_timing.tcl
+trace_timing -highlight
+```
+
+## Configuration
+
+### Generic Config Toolkit
+
+The Generic Config (`gconfig.tcl`) toolkit provides MMMC (Multiple Mode Multiple Corner) and OCV (On-Chip Variation) configuration:
+
+```tcl
+# Source the config
+source ./bin/gconfig.tcl
+
+# Define variables
+gconfig::define_variables -group "My group" -variables {var1 var2}
+
+# Add file collections (requires tool_steps.gconfig.gf)
+gconfig::add_files lib {/path/to/lib/*.lib}
+
+# Configure OCV
+gconfig::add_section {
+    -views {* tt 1p000v * * s} {$cell_data 0.0}
+}
+```
+
+## Demo scripts
+
+The demo scripts (`templates/demo.2026/`) are executable self-explained flows which demonstrate Generic Flow functionality.
+See `templates/demo.2026/README.md` for details.
+
+## Project Template
+
+The project template (`templates/project.2026/`) provides a complete ASIC design flow setup.
+See `templates/project.2026/README.md` for details.
+
+## License
+
+```
+Generic Flow v5.6.1 (March 2026)
+
+Copyright 2011-2026 Gennady Kirpichev
+
+https://github.com/32xlr8/gflow.git
+https://gitflic.ru/project/32xlr8/gflow
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```

@@ -3110,6 +3110,7 @@ function gf_create_submit_script {
 
         # Terminate childs function
         function gf_int_func {
+            trap "" SIGINT
             kill -SIGINT 0 2> /dev/null
             kill -SIGTERM 0 2> /dev/null
             exit 1

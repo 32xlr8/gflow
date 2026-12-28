@@ -172,7 +172,6 @@ if [ -z "$COMMANDS" ]; then
     exit 2
 
 else
-    echo "$COMMANDS"
     RESULT_HOST=$(echo "$COMMANDS" | sed -ne 's|^=1=||p' | tail -1)
     RESULT_SCORE=$(echo "$COMMANDS" | sed -ne 's|^=2=||p' | tail -1)
     RESULT_OPTIONS=$(echo "$COMMANDS" | sed -ne 's|^=3=||p' | tail -1)
@@ -182,6 +181,5 @@ else
     trap "echo \"- \$(date '+%d.%m.%y %H:%M:%S') $USER@$RESULT_HOST $CPU $RAM $HOSTNAME:$$\" >> \"$LOG\"" EXIT
 
     # Run task on chosen host
-    echo "ssh $RESULT_OPTIONS $RESULT_HOST cd \"$PWD\"; $COMMAND"
-    echo "+ $(date '+%d.%m.%y %H:%M:%S') $USER@$RESULT_HOST $CPU $RAM $HOSTNAME:$$ $RESULT_SCORE $PWD" >> "$LOG" && ssh $RESULT_OPTIONS $RESULT_HOST "cd \"$PWD\"; $COMMAND"
+    echo "+ $(date '+%d.%m.%y %H:%M:%S') $USER@$RESULT_HOST $CPU $RAM $HOSTNAME:$$ $RESULT_SCORE $PWD" >> "$LOG" && ssh -tt $RESULT_OPTIONS $RESULT_HOST "cd \"$PWD\"; $COMMAND"
 fi

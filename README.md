@@ -474,8 +474,8 @@ See `templates/demo.2026/README.md` for details.
 
 ## Project Template
 
-The project template (`templates/project.2026/`) provides a complete ASIC design flow setup.
-See `templates/project.2026/README.md` for details.
+The project template (`templates/project/`) provides a complete ASIC design flow setup.
+See `templates/project/README.md` for details.
 
 ## License
 

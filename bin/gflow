@@ -9980,6 +9980,8 @@ if [ -n "$GF_HELP_MODE" ]; then
         [[ "$GF_HELP_MODE" == "INFO" ]] && echo
         gf_show_help "$GF_HELP_FILTERS"
         [[ -n "$GF_INTERACTIVE_MODE" ]] && exit 0
+    elif [ -z "$GF_HELP_FILTERS" -a "$GF_HELP_MODE" == "HELP" ]; then
+        gf_show_help
     fi
 
     # Script pages

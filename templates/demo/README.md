@@ -5,7 +5,7 @@ This directory contains self-explained flow scripts that demonstrate various Gen
 ## Directory Structure
 
 ```
-templates/demo.2026/
+templates/demo/
 ├── 01-shell/      # Shell commands demo
 ├── 02-script/     # External script execution demo
 ├── 03-status/     # Task status monitoring demo
@@ -170,7 +170,7 @@ Demonstrates Generic Config for MMMC (Multiple Mode Multiple Corner) configurati
 ```bash
 # From demos directory
 git clone https://github.com/32xlr8/gflow.git
-cd gflow/templates/demo.2026/
+cd gflow/templates/demo/
 
 # Run any demo (cd into subdirectory first)
 cd ./01-shell && ./shell.gf

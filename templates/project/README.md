@@ -11,7 +11,7 @@ Project template particularly used in ASIC design flows with EDA tools like Genu
 
 ```text
 project/
-├── gflow/             # Generic Flow clone (git clone http://github.com/32xlr8/gflow)
+├── gflow/             # Generic Flow clone
 ├── blocks/
 │   ├── my_block/          # Your block directory (created by user)
 │   │   ├── flow.gf            # Flow script (COPY from ../template/ if customized)
@@ -151,7 +151,8 @@ mkdir /my/project/directory/
 cd /my/project/directory/
 
 # Clone Generic Flow
-git clone http://github.com/32xlr8/gflow
+git clone https://github.com/32xlr8/gflow
+git clone https://gitflic.ru/project/32xlr8/gflow
 
 # Copy project template
 cp -R gflow/templates/project/* .
@@ -225,7 +226,7 @@ The flow will prompt you to enable/disable each tool flow (Y/N).
 | `VOLTUS_PGV_SPICE_MODELS` | PGV spice model directory | `/path/pgv/models` |
 | `VOLTUS_EM_MODELS` | Electromigration rule files | `/path/em/models` |
 | `QUANTUS_DUMMY_TOP` / `QUANTUS_DUMMY_GDS` | Dummy‑fill top cell and GDS | `dummy_top` `dummy_top.gds` |
-| `GF_RUN_DIR` | Root of the current run (created by Generic Flow) | `blocks/my_block/work_$USER/20261229` |
+| `GF_RUN_DIR` | Root of the current run (created by Generic Flow) | `blocks/my_block/work_$USER/full_flow.20261229` |
 | `GF_WORK_DIR` | Block directory | `blocks/my_block` |
 | `GF_RUN_NAME` | Run name (`$FLOW.$DATE`) | `full_flow.20261229` |
 

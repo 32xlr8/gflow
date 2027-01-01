@@ -64,11 +64,8 @@ Generic Flow (gflow) is a task automation framework that:
 # Show help with optional filters
 gflow -help [<filter>]
 
-# Show help and script content with optional filters
-gflow -info <script> [<filter>]
-
-# Example: Show help for variables
-gflow -help variables
+# Show script content with optional filters
+/flow.gf -info [<filter>]
 ```
 
 ### Key Commands
@@ -140,7 +137,7 @@ gflow -help
 Create a simple flow script (`my_flow.gf`). This script demonstrates a minimal two‑task flow with a dependency:
 
 ```bash
-#!/bin/gflow
+#!/path/to/bin/gflow
 
 # ---------------------------------------------------
 # Task 1 – independent
@@ -155,12 +152,11 @@ gf_submit_task
 # ---------------------------------------------------
 # Task 2 – depends on Task1
 # ---------------------------------------------------
-gf_create_task -name Task2
+gf_create_task -name Task2 -mother Task1
 gf_set_task_command '
     echo "Task2 runs after Task1"
     date
 '
-gf_set_task_options Task2 -mother Task1
 gf_submit_task
 ```
 
@@ -177,12 +173,12 @@ Below is a concise cheat‑sheet of the commands you will use most often when wr
 | Command | Purpose | Typical usage |
 |---------|---------|----------------|
 | `gf_create_task -name <Task> [-mother <Parent>] [-cpu N] [-mem M]` | Define a new task. | `gf_create_task -name Synthesize -cpu 8 -mem 16` |
-| `gf_wait_tasks -want <Task>` | Wait for a set of tasks to finish successfully before continuing. | `gf_wait_tasks -want Synthesize` |
-| `gf_want_tasks -want <Task>` | Alias for `gf_wait_tasks` – forces dependency on successful completion. | `gf_want_tasks -want PlaceAndRoute` |
-| `gf_set_task_command '<cmd>'` | Set the command that the task will execute. | `gf_set_task_command 'genus -legacy -f $GF_SCRIPT'` |
-| `gf_add_shell_commands -init '<commands>'` | Add shell commands that run before the tool starts. | `gf_add_shell_commands -init 'module load genus'` |
-| `gf_add_tool_commands -ext <ext> -arg <args> '<commands>'` | Append custom tool commands to the generated script. | `gf_add_tool_commands -ext sh -arg "-e" '\n echo "Running"\n'` |
-| `gf_choose -variable VAR -prompt "Run step?" -keys YN` | Interactive prompt that stores the answer in a variable. | `gf_choose -variable RUN_SYNTH -prompt "Run synthesis?" -keys YN` |
+| `gf_wait_tasks <Task>` | Wait for a set of tasks to finish successfully before continuing. | `gf_wait_tasks Report` |
+| `gf_want_tasks <Task>` | Alias for `gf_wait_tasks` – forces dependency on successful completion. | `gf_want_tasks Place` |
+| `gf_set_task_command '<cmd>'` | Set the command that the task will execute. | `gf_set_task_command 'bash'` |
+| `gf_add_shell_commands -init '<commands>'` | Add shell commands that run before the tool starts. | `gf_add_shell_commands -init 'export PATH="${PATH}:${PWD}"'` |
+| `gf_add_tool_commands -ext <ext> -arg <args> '<commands>'` | Append custom tool commands to the generated script. | `gf_add_tool_commands -ext sh -arg "-e" 'echo "Running"'` |
+| `gf_choose -variable VAR -prompt "<message>" -keys <variants>` | Interactive prompt that stores the answer in a variable. | `gf_choose -variable CHOICE -prompt "Yes or No?" -keys YN` |
 | `gf_submit_task [-silent] [-wait <Task> ...] [-want <Task> ...]` | Submit the current task to the scheduler. | `gf_submit_task` |
 | `gf_set_flow_options [-local\|-grid\|-sge\|-lsf] [-dir <run_dir>] [-today]` | Configure flow‑wide options (execution mode, run directory, date suffix, etc.). | `gf_set_flow_options -dir ./runs -today` |
 | `gf_set_task_options [-tasks <pattern>] [-cpu N] [-mem M] [-local\|-grid\|-sge\|-lsf]` | Set default options for a group of tasks (or all tasks if no pattern). | `gf_set_task_options -tasks '*Gen*' -cpu 4 -mem 8000 -grid` |
@@ -200,14 +196,14 @@ Tasks are the fundamental units of work in Generic Flow. Each task:
 - Has a unique name
 - Runs in its own directory
 - Has access to project-wide directories via symlinks
-- Can depend on other tasks (mother tasks)
+- Can depend on other tasks
 - Produces logs, reports, and output files
 
 ### Flows (script orchestration)
 
 A flow is a script that defines and executes tasks. Flows:
 
-- Are bash scripts starting with `#!/bin/gflow`
+- Are bash scripts starting with `#!/path/to/bin/gflow`
 - Can source other flow scripts
 - Can include task selection prompts
 - Support conditional execution based on user input
@@ -270,7 +266,7 @@ gf_set_task_options MyTask \
 gf_choose -keep -variable RUN_TASK -keys YN -prompt "Run task? (Y/N)"
 
 if [ "$RUN_TASK" == "Y" ]; then
-    gf_create_task -name MyTask
+    gf_create_task -name MyTaskOptional
     gf_set_task_command 'echo "Running task"'
     gf_submit_task
 fi
@@ -322,14 +318,14 @@ gf_submit_task
 #### Diagram: Wait for Last Mother
 
 ```text
-Task4 (Last) ─────────> Task5 (Waits for last Task4)
+Task3 (Last) ─────────> Task4 (Waits for last Task3)
 ```
 
 
 ```bash
 # Task waits for the last execution of mother task
 gf_create_task -name Task4 -mother_last
-gf_set_task_command 'echo "Task3 running after last Task4"'
+gf_set_task_command 'echo "Task4 running after last Task3"'
 gf_submit_task
 ```
 
@@ -416,16 +412,21 @@ Generic Flow can use a custom grid distribution system based on SSH. To enable g
 
 1. **Create `config.grid`** (see `templates/config.grid`):
    ```
-   * SSH_HOST NAME CPU RAM LOAD_OFFSET [SSH_OPTIONS]
-   * 127.0.0.1 ssh-host01 32 512 +0.000 -p 22 -X
+    # * SSH_HOST NAME CPU RAM LOAD_OFFSET [SSH_OPTIONS]
+    * 127.0.0.1 ssh-localhost 8 16 +0.000 -p 22 -X
    ```
 
 2. **Create `queue.grid`** (see `templates/queue.grid`):
    ```bash
-   touch queue.grid && chmod a+w queue.grid
+   touch queue.grid && chmod a+rw queue.grid
    ```
 
-3. **Submit tasks to grid**:
+3. **Allow SSH access with public key**:
+   ```bash
+   ssh-copy-id 127.0.0.1
+   ```
+
+4. **Submit tasks to grid**:
    ```bash
    GRID_BASE_COMMAND='grid.submit ${GF_TASK_CPU} ${GF_TASK_MEM} "${GF_TASK_COMMAND}"'
    gf_set_flow_options -grid -grid_command "${GRID_BASE_COMMAND} config.grid queue.grid"

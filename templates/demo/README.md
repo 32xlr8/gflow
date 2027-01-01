@@ -14,6 +14,8 @@ templates/demo/
 ├── 06-use/        # Flow data sharing demo
 ├── 07-flow/       # Combined sub-flows demo
 └── 08-gconfig/    # Generic Config MMMC demo
+├── 09-grid/ # SSH Grid submission demo
+└── 10-readme/ # README information demo
 ```
 
 ## Demos Overview
@@ -165,6 +167,40 @@ Demonstrates Generic Config for MMMC (Multiple Mode Multiple Corner) configurati
 - `gconfig::get_mmmc_commands` - Generate MMMC TCL commands
 - `gconfig::add_power_domain_timing_conditions` - Low power support
 
+### 09-grid: SSH Grid Submission Demo
+
+Demonstrates submitting tasks to an SSH grid and monitoring job status.
+
+**Directory contents:**
+
+- `run_me.sh` - Helper script to set up and run the grid demo
+- `config.grid` - Grid configuration file defining SSH host (current host)
+- `grid.gf` - Flow that demonstrates parallel task submission to grid
+
+**Features:**
+
+- SSH-based distributed execution
+- Task groups and parallel execution on grid
+- `grid.submit` command for task submission
+- Real-time grid status monitoring with `grid.status`
+
+### 10-readme: README Information Demo
+
+Demonstrates how to get help and information from flows.
+
+**Directory contents:**
+
+- `run_me.sh` - Helper script to run the demos
+- `popular.gf` - Shows popular task commands combination
+- `dependencies.gf` - Shows task dependency examples
+
+**Features:**
+
+- `gflow -help` - Show help documentation
+- `gflow -info` - Show flow information
+- Interactive task prompts with `gf_choose`
+- Task groups and conditional execution
+
 ## Running Demos
 
 ```bash
@@ -182,6 +218,8 @@ cd ./06-use && ./create.gf
 cd ./06-use && ./use.gf
 cd ./07-flow && ./flow.gf
 cd ./08-gconfig && ./gconfig.default.gf
+cd ./09-grid && ./run_me.sh
+cd ./10-readme && ./run_me.sh
 ```
 
 ## Notes

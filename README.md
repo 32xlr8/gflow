@@ -65,7 +65,7 @@ Generic Flow (gflow) is a task automation framework that:
 gflow -help [<filter>]
 
 # Show script content with optional filters
-/flow.gf -info [<filter>]
+./flow.gf -info [<filter>]
 ```
 
 ### Key Commands
@@ -173,8 +173,8 @@ Below is a concise cheat‑sheet of the commands you will use most often when wr
 | Command | Purpose | Typical usage |
 |---------|---------|----------------|
 | `gf_create_task -name <Task> [-mother <Parent>] [-cpu N] [-mem M]` | Define a new task. | `gf_create_task -name Synthesize -cpu 8 -mem 16` |
-| `gf_wait_tasks <Task>` | Wait for a set of tasks to finish successfully before continuing. | `gf_wait_tasks Report` |
-| `gf_want_tasks <Task>` | Alias for `gf_wait_tasks` – forces dependency on successful completion. | `gf_want_tasks Place` |
+| `gf_wait_task <Task> [-variable <name>]` | Wait for a set of tasks to finish successfully before continuing. | `gf_wait_task Report` |
+| `gf_want_task <Task> [-variable <name>]` | Alias for `gf_wait_task` – forces dependency on successful completion. | `gf_want_task Place` |
 | `gf_set_task_command '<cmd>'` | Set the command that the task will execute. | `gf_set_task_command 'bash'` |
 | `gf_add_shell_commands -init '<commands>'` | Add shell commands that run before the tool starts. | `gf_add_shell_commands -init 'export PATH="${PATH}:${PWD}"'` |
 | `gf_add_tool_commands -ext <ext> -arg <args> '<commands>'` | Append custom tool commands to the generated script. | `gf_add_tool_commands -ext sh -arg "-e" 'echo "Running"'` |

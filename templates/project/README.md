@@ -192,7 +192,6 @@ mkdir -p blocks/my_block/data/
 # Block-specific scripts
 mkdir -p blocks/my_block/scripts/
 cp blocks/template/scripts/*.tcl blocks/my_block/scripts/
-cp blocks/reference_block/scripts/*.sdc blocks/my_block/scripts/
 ```
 
 #### Step 6: Run Flow
@@ -337,7 +336,7 @@ cd work_$USER/$FLOW.$DATE/tasks/$TASK/
 | Flow | Purpose |
 |------|---------|
 | `flow.gf` | Master flow orchestrator |
-| `flow.history.gf` | Flow history log |
+| `flow.history.gf` | Flow history HTML report generator |
 | `bash.in.gf` | Bash initialization |
 | `genus.fe.gf` | Front‑end synthesis (elaborate → syn_gen → syn_map → syn_opt) |
 | `genus.gui.gf` | Genus interactive GUI |
@@ -382,6 +381,27 @@ cd work_$USER/$FLOW.$DATE/tasks/$TASK/
 | `init.pg.default.tcl` | Power grid initialization |
 | `init.ports.tcl` | Port initialization |
 | `route.flipchip.tcl` | Flipchip routing |
+
+## Flow History Report Generator
+
+The `tools/print_flow_history.pl` Perl script generates HTML flow history reports from parsed flow logs.
+
+**Usage:**
+```bash
+# Generate HTML report for one or more run directories
+perl ../../tools/print_flow_history.pl -html flow_history.html ./work_$USER/*/
+
+# Or use via flow.history.gf flow file
+../template/flow.history.gf
+```
+
+**Features:**
+- Parses task logs and captures execution status
+- Generates interactive HTML report with collapsible sections
+- Shows task hierarchy, timestamps, and status colors
+- Supports multiple run directories comparison
+
+**Output File:** Creates `flow_history.html` (or specified filename) in the current directory
 
 ## Log and Flow Snapshot Files
 

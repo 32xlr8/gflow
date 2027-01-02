@@ -1,10 +1,10 @@
 #!/bin/bash
 
 ################################################################################
-# Generic Flow v5.6.1 (March 2026)
+# Generic Flow v5.7.1 (January 2027)
 ################################################################################
 #
-# Copyright 2011-2026 Gennady Kirpichev
+# Copyright 2011-2027 Gennady Kirpichev
 #
 #    https://github.com/32xlr8/gflow.git
 #    https://gitflic.ru/project/32xlr8/gflow
@@ -27,7 +27,7 @@
 ################################################################################
 
 ##################################################
-GF_TITLE="Generic Flow v5.6.1 (March 2026)"
+GF_TITLE="Generic Flow v5.7.1 (January 2027)"
 ##################################################
 
 # Generic Flow binary
@@ -3807,12 +3807,13 @@ gf_help_section "Main GF script commands"
 ##################################################
 
 gf_help_command '
-    {gf_create_task} [-name] <name> [-command <command>] [-cpu <cpu>] [-mem <mem>] [-local|-sge|-lsf]
+    {gf_create_task} [-name] <name> [-command <command>] [-cpu <cpu>] [-mem <mem>] [-local|-grid|-sge|-lsf]
          [-mother <mother_task>] [-mother_last] [-restart|-skip|-incr] [-group <group> [-parallel <count>]
     Create new task with specified {name} to run {command}.
     Command can be defined later with {gf_set_task_command} function or {gf_use_*} preset.
     CPU and MEM usage can be set with {-cpu} and {-mem} options.
-    Task-specific grid engine can be selected with one of {-local}, {-sge} or {-lsf} options.
+    Task-specific grid engine can be selected with one of {-local}, {-grid}, {-sge} or {-lsf} options.
+      Please use {-grid} in combination with local or global {-grid_command} option to provide correct task submission command.
     Task will optionally wait for {mother_task} to complete successfully before start.
     Option -restart can be used to automatically restart the task if it is running or done.
     Option -skip can be used to automatically skip the task if it is running or done.
@@ -4575,10 +4576,19 @@ function gf_check_option {
     fi
 }
 
-# Option parse script
+# Options parse script
 gf_help_command '
     {gf_set_flow_options} [<options>] [-help]
-    Specify command line options inside script.
+    Specify command line options inside the flow script.
+    Examples:
+        gf_set_flow_options -dir ./runs -today -local
+        gf_set_flow_options -resume -verbose
+        gf_set_flow_options -tasks "*Task*" -sge
+        gf_set_flow_options -enable "Task1 Task2"
+        gf_set_flow_options -disable "*Report*"
+        gf_set_flow_options -grid -grid_command "..."
+        gf_set_flow_options -restart -incr
+        gf_set_flow_options -hide -silent    
     Synonyms: gf_set_flow_options, gf_use_option, gf_use_options
 '
 function gf_use_option { gf_warning "Command gf_use_option is obsolete. Use gf_set_flow_options $@ instead."; gf_set_flow_options "$@"; }
@@ -7790,6 +7800,8 @@ gf_help_command '
                     Shows interactive help shell if no filter specified.
                     Example: '"$GF_BIN_FILE"' {-info}
                              '"$GF_BIN_FILE"' {-info directory\|file}
+
+    It is possible to define options with {gf_set_flow_options} command right inside the flow script.
 '
 
 ##################################################
@@ -9980,6 +9992,8 @@ if [ -n "$GF_HELP_MODE" ]; then
         [[ "$GF_HELP_MODE" == "INFO" ]] && echo
         gf_show_help "$GF_HELP_FILTERS"
         [[ -n "$GF_INTERACTIVE_MODE" ]] && exit 0
+    elif [ -z "$GF_HELP_FILTERS" -a "$GF_HELP_MODE" == "HELP" ]; then
+        gf_show_help
     fi
 
     # Script pages
@@ -10005,9 +10019,9 @@ if [ -n "$GF_HELP_MODE" ]; then
 
     # Interactive help mode
     if [ -e "$GF_SCRIPT" ]; then
-        gf_set_window_title "Interactive help ($GF_SCRIPT_NAME) - Generic Flow v5.6.1 (March 2026)" "GF help ($GF_SCRIPT_NAME)"
+        gf_set_window_title "Interactive help ($GF_SCRIPT_NAME) - Generic Flow v5.7.1 (January 2027)" "GF help ($GF_SCRIPT_NAME)"
     else
-        gf_set_window_title "Interactive help - Generic Flow v5.6.1 (March 2026)" "GF help"
+        gf_set_window_title "Interactive help - Generic Flow v5.7.1 (January 2027)" "GF help"
     fi
     gf_show_cursor
     echo

@@ -1,0 +1,6 @@
+RUN all commands in /tmp, no cd to system directories
+MODIFY files in workarea or /tmp only
+FORBIDDEN: write to /usr, /etc, $HOME or any other directory except workarea, /tmp
+FORBIDDEN: rm, sudo, curl | sh
+FORBIDDEN: run gflow or *.gf flows
+FORBIDDEN: any host or user specific information like file paths

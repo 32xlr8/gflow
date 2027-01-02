@@ -1,0 +1,2 @@
+# * SSH_HOST NAME CPU RAM LOAD_OFFSET [SSH_OPTIONS]
+* 127.0.0.1 ssh-localhost 8 16 +0.000 -p 22 -X

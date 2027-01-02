@@ -2,9 +2,33 @@
 
 This document provides a comprehensive history of releases for Generic Flow (gflow), an ASIC design flow automation framework.
 
+## Related Documentation
+
+| File | Purpose |
+|------|---------|
+| [/README.md](README.md) | Main documentation |
+| [Generic Flow Binaries](bin/README.md) | Detailed tool documentation |
+| [Generic Flow Demo](templates/demo/README.md) | Demo flow tutorials |
+| [Generic Flow Project Template](templates/project/README.md) | Full project template documentation |
+
 ---
 
-## [5.6.2] - 2026-12-28 (Unreleased)
+## Release Summary
+
+| Version | Date | Key Highlights |
+|---------|------|----------------|
+| 5.7.1 | 2027-01-02 | README restructuring, new demos (09-grid, 10-readme), template cleanup |
+| 5.6.2 | 2026-12-28 | README.md overhaul, gconfig qrc options, SSH Grid fixes, voltage variants |
+| 5.6.1 | 2026-03-29 | Incremental template, bug fixes, Tempus derates |
+| 5.5.4 | 2025-12-31 | ECO DB, DEF in Tempus STA, Git integration |
+| 5.5.3 | 2025-10-18 | Bash data-in flow, Tempus split, SSH Grid |
+| 5.5.2 | 2025-02-15 | Power view, history tasks, local floorplan |
+| 5.5.1 | 2025-02-15 | SDC templates, combined flows, restructured flows |
+| 5.5.0 | 2025-02-09 | Initial versioned release |
+
+---
+
+## [5.6.2] - 2026-12-28
 
 ### Added
 - AI-assisted documentation
@@ -36,11 +60,32 @@ This document provides a comprehensive history of releases for Generic Flow (gfl
 
 ---
 
+## [5.7.1] - 2027-01-02
+
+### Added
+- Demo scripts: `09-grid/` - Grid submission demonstration
+- Demo scripts: `10-readme/` - README examples with dependencies and popular commands
+- Flow history HTML report generator documentation
+
+### Updated
+- README.md - Major restructuring for improved clarity
+- Template directories: removed year suffix (`demo.2026` → `demo`, `project.2026` → `project`)
+- Project template README - Added flow history HTML report generator documentation
+- Demo README - Enhanced documentation with new examples
+- gflow -help - Documentation improvements
+- Grid utilities: `grid.submit`, `grid.status` - Minor fixes
+
+### Fixed
+- Headers across templates
+- Grid submission and status tracking
+
+---
+
 ## [5.6.1] - 2026-03-29
 
 ### Added
 - Incremental template support (`blocks/template.incr/`)
-- Headers updated to 5.6.1 across all templates
+- Headers updated to 5.6.2  across all templates
 
 ### Fixed
 - Bug: "Argument list too long" error (in `bin/gflow`)
@@ -205,26 +250,8 @@ This document provides a comprehensive history of releases for Generic Flow (gfl
 
 ---
 
-## Release Summary
-
-| Version | Date | Key Highlights |
-|---------|------|----------------|
-| 5.6.2 | 2026-12-28 | README.md overhaul, gconfig qrc options, SSH Grid fixes, voltage variants |
-| 5.6.1 | 2026-03-29 | Incremental template, bug fixes, Tempus derates |
-| 5.5.4 | 2025-12-31 | ECO DB, DEF in Tempus STA, Git integration |
-| 5.5.3 | 2025-10-18 | Bash data-in flow, Tempus split, SSH Grid |
-| 5.5.2 | 2025-02-15 | Power view, history tasks, local floorplan |
-| 5.5.1 | 2025-02-15 | SDC templates, combined flows, restructured flows |
-| 5.5.0 | 2025-02-09 | Initial versioned release |
-
----
-
 ## About Generic Flow
 
 Generic Flow (gflow) is a bash-based task scheduling and automation framework designed for ASIC design flows. It provides automatic dependency management, directory structure creation, and flow snapshots for reproducible chip design workflows.
 
 For more information, see the [README](README.md) and [LICENSE](LICENSE).
-
----
-
-*Generated from git history on 2026-12-28*

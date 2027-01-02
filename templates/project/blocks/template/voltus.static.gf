@@ -1,10 +1,10 @@
 #!../../gflow/bin/gflow
 
 ################################################################################
-# Generic Flow v5.6.2 (December 2026)
+# Generic Flow v5.7.1 (January 2027)
 ################################################################################
 #
-# Copyright 2011-2026 Gennady Kirpichev
+# Copyright 2011-2027 Gennady Kirpichev
 #
 #    https://github.com/32xlr8/gflow.git
 #    https://gitflic.ru/project/32xlr8/gflow

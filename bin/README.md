@@ -1,4 +1,4 @@
-# Generic Flow Binaries v5.6.2
+# Generic Flow Binaries v5.7.1
 
 The `bin/` directory contains the core utilities for the Generic Flow framework, including the main task scheduler (`gflow`) and supporting tools for grid management, file system operations, and search utilities.
 

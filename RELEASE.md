@@ -17,6 +17,7 @@ This document provides a comprehensive history of releases for Generic Flow (gfl
 
 | Version | Date | Key Highlights |
 |---------|------|----------------|
+| 5.7.1 | 2027-01-02 | README restructuring, new demos (09-grid, 10-readme), template cleanup |
 | 5.6.2 | 2026-12-28 | README.md overhaul, gconfig qrc options, SSH Grid fixes, voltage variants |
 | 5.6.1 | 2026-03-29 | Incremental template, bug fixes, Tempus derates |
 | 5.5.4 | 2025-12-31 | ECO DB, DEF in Tempus STA, Git integration |
@@ -56,6 +57,27 @@ This document provides a comprehensive history of releases for Generic Flow (gfl
 ### Infrastructure
 - README.txt renamed to README.md
 - Template structure: demo.2026, project.2026
+
+---
+
+## [5.7.1] - 2027-01-02
+
+### Added
+- Demo scripts: `09-grid/` - Grid submission demonstration
+- Demo scripts: `10-readme/` - README examples with dependencies and popular commands
+- Flow history HTML report generator documentation
+
+### Updated
+- README.md - Major restructuring for improved clarity
+- Template directories: removed year suffix (`demo.2026` → `demo`, `project.2026` → `project`)
+- Project template README - Added flow history HTML report generator documentation
+- Demo README - Enhanced documentation with new examples
+- gflow -help - Documentation improvements
+- Grid utilities: `grid.submit`, `grid.status` - Minor fixes
+
+### Fixed
+- Headers across templates
+- Grid submission and status tracking
 
 ---
 

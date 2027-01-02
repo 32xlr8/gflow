@@ -1,4 +1,4 @@
-# Generic Flow v5.6.2 (December 2026)
+# Generic Flow v5.7.1 (January 2027)
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
@@ -597,9 +597,9 @@ Then follow the **Quick‑Start** guide in `templates/project/README.md` to cust
 ## License
 
 ```
-Generic Flow v5.6.2 (December 2026)
+Generic Flow v5.7.1 (January 2027)
 
-Copyright 2011-2026 Gennady Kirpichev
+Copyright 2011-2027 Gennady Kirpichev
 
 https://github.com/32xlr8/gflow.git
 https://gitflic.ru/project/32xlr8/gflow

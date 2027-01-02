@@ -8,18 +8,41 @@ Generic Flow is a bash-based task scheduling and automation framework designed f
 
 - [Overview](#overview)
 - [Key Features](#key-features)
+- [Help and Documentation](#help-and-documentation)
 - [Architecture](#architecture)
 - [Quick Start](#quick-start)
-- [Help and Documentation](#help-and-documentation)
-- [Most popular command quick reference](#most-popular-command-quick-reference)
+- [Most Popular Command Quick Reference](#most-popular-command-quick-reference)
 - [Core Concepts](#core-concepts)
+  - [Tasks (basic unit of work)](#tasks-basic-unit-of-work)
+  - [Flows (script orchestration)](#flows-script-orchestration)
+  - [Tasks Directory Structure](#tasks-directory-structure)
+  - [Environment Variables](#environment-variables)
 - [Task Definition](#task-definition)
+  - [Basic Task](#basic-task)
+  - [Task Options](#task-options)
+  - [Conditional Task Execution](#conditional-task-execution)
 - [Task Dependencies](#task-dependencies)
+  - [Mother-Child Dependencies](#mother-child-dependencies)
+  - [Multiple Dependencies](#multiple-dependencies)
+  - [Wait for Last Mother](#wait-for-last-mother)
+  - [Grouping for Sequential Execution](#grouping-for-sequential-execution)
 - [Flow Execution](#flow-execution)
+  - [Execution Modes](#execution-modes)
+  - [Flow Options](#flow-options)
+  - [Flow Commands](#flow-commands)
+  - [Generic Flow SSH Grid Setup](#generic-flow-ssh-grid-setup)
+  - [Grid Status](#grid-status)
 - [Utility Scripts](#utility-scripts)
+  - [disk_usage](#disk_usage)
+  - [relink_files](#relink_files)
+  - [search_files](#search_files)
+  - [search_cells](#search_cells)
+  - [trace_timing.tcl](#trace_timingtcl)
 - [Configuration](#configuration)
+  - [Generic Config Toolkit (MMMC & OCV)](#generic-config-toolkit-mmmc--ocv)
 - [Demo Scripts](#demo-scripts)
 - [Project Template](#project-template)
+- [See Also](#see-also)
 - [License](#license)
 
 ## Overview
@@ -73,26 +96,29 @@ gflow -help [<filter>]
 ```bash
 # Task management
 gf_create_task -name <name> [-mother <task>] [-cpu N] [-mem N]
-gf_set_task_command 'command'
+gf_set_task_command '<command>'
 gf_submit_task
 
 # Flow control
-gf_source <script>
+gf_source [-once] <script>
 gf_set_flow_options [-local|-grid|-sge|-lsf] [options]
 gf_get_task_dir <task> -variable <name>
 
 # Dependencies
-gf_want_task <task> -variable <name>
+gf_want_task <task> [-variable <name>]
 gf_wait_task <task>
 
-# Status
-gf_info "message"
-gf_warning "message"
-gf_error "message"
-gf_fatal "message"
+# Status messages
+gf_info "message"     # Informational message
+gf_warning "message"  # Warning message
+gf_error "message"    # Error message
+gf_fatal "message"    # Fatal error message
 ```
 
+> **Tip:** Run `gflow -help` for comprehensive documentation on all available commands and options.
+
 ## Architecture
+
 ```text
 gflow/
 ├── bin/                     # Core utilities and helpers
@@ -110,10 +136,11 @@ gflow/
 │   ├── bashrc.*             # Bash shell integration snippets
 │   ├── nedit.rc             # NEdit editor configuration
 │   └── gnome-terminal.xml   # GNOME Terminal profiles
-├── templates/               # Project templates and demo flows
-│   ├── project/             # Full ASIC project template (see templates/project/README.md)
-│   └── demo/                # Small demo scripts illustrating core features (see templates/demo/README.md)
-└── README.md                # This documentation file
+└── templates/               # Project templates and demo flows
+    ├── project/             # Full ASIC project template 
+    │                        # (see templates/project/README.md)
+    └── demo/                # Demo scripts illustrating core features
+                             # (see templates/demo/README.md)
 ```
 
 ## Quick Start
@@ -121,14 +148,17 @@ gflow/
 ### Installation
 
 ```bash
-# Clone the repository
-git clone https://github.com/32xlr8/gflow.git
+# Clone Generic Flow from GitHub
+git clone https://github.com/32xlr8/gflow
+
+# .. or from GitFlic
+git clone https://gitflic.ru/project/32xlr8/gflow
 
 # Make the main script executable
 chmod +x gflow/bin/gflow
 
 # OPTIONAL: Add to PATH environment and verify installation
-export PATH="/path/to/gflow/bin:$PATH"
+export PATH="$PWD/gflow/bin:$PATH"
 gflow -help
 ```
 
@@ -137,7 +167,7 @@ gflow -help
 Create a simple flow script (`my_flow.gf`). This script demonstrates a minimal two‑task flow with a dependency:
 
 ```bash
-#!/path/to/bin/gflow
+#!./gflow/bin/gflow
 
 # ---------------------------------------------------
 # Task 1 – independent
@@ -160,32 +190,41 @@ gf_set_task_command '
 gf_submit_task
 ```
 
+Make flow executable:
+
+```bash
+chmod +x ./my_flow.gf
+```
+
 Run the flow:
 
 ```bash
 ./my_flow.gf
 ```
 
-## Most popular command quick reference
+> **Expected output:** A `my_flow/` directory will be created containing task subdirectories with logs and output files.
+
+## Most Popular Command Quick Reference
 
 Below is a concise cheat‑sheet of the commands you will use most often when writing or running Generic Flow scripts. Each entry shows the basic syntax and a short example.
 
-| Command | Purpose | Typical usage |
-|---------|---------|----------------|
-| `gf_create_task -name <Task> [-mother <Parent>] [-cpu N] [-mem M]` | Define a new task. | `gf_create_task -name Synthesize -cpu 8 -mem 16` |
-| `gf_wait_task <Task> [-variable <name>]` | Wait for a set of tasks to finish successfully before continuing. | `gf_wait_task Report` |
-| `gf_want_task <Task> [-variable <name>]` | Alias for `gf_wait_task` – forces dependency on successful completion. | `gf_want_task Place` |
-| `gf_set_task_command '<cmd>'` | Set the command that the task will execute. | `gf_set_task_command 'bash'` |
-| `gf_add_shell_commands -init '<commands>'` | Add shell commands that run before the tool starts. | `gf_add_shell_commands -init 'export PATH="${PATH}:${PWD}"'` |
-| `gf_add_tool_commands -ext <ext> -arg <args> '<commands>'` | Append custom tool commands to the generated script. | `gf_add_tool_commands -ext sh -arg "-e" 'echo "Running"'` |
-| `gf_choose -variable VAR -prompt "<message>" -keys <variants>` | Interactive prompt that stores the answer in a variable. | `gf_choose -variable CHOICE -prompt "Yes or No?" -keys YN` |
-| `gf_submit_task [-silent] [-wait <Task> ...] [-want <Task> ...]` | Submit the current task to the scheduler. | `gf_submit_task` |
-| `gf_set_flow_options [-local\|-grid\|-sge\|-lsf] [-dir <run_dir>] [-today]` | Configure flow‑wide options (execution mode, run directory, date suffix, etc.). | `gf_set_flow_options -dir ./runs -today` |
-| `gf_set_task_options [-tasks <pattern>] [-cpu N] [-mem M] [-local\|-grid\|-sge\|-lsf]` | Set default options for a group of tasks (or all tasks if no pattern). | `gf_set_task_options -tasks '*Gen*' -cpu 4 -mem 8000 -grid` |
-| `gf_source [-once] <file.gf>` | Source another `.gf` script (variables, functions, steps). | `gf_source ../templates/project/project.common.gf` |
+| Command | Purpose | Typical Usage |
+|---------|---------|---------------|
+| `gf_create_task -name <Task> [-mother <Parent>] [-cpu N] [-mem M]` | Define a new task | `gf_create_task -name Synthesize -cpu 8 -mem 16` |
+| `gf_wait_task <Task> [-variable <name>]` | Wait for tasks to finish before continuing | `gf_wait_task Report` |
+| `gf_want_task <Task> [-variable <name>]` | Force dependency on successful completion | `gf_want_task Place` |
+| `gf_set_task_command '<cmd>'` | Set the command that the task will execute | `gf_set_task_command 'bash script.sh'` |
+| `gf_add_shell_commands -init '<commands>'` | Add shell commands before tool starts | `gf_add_shell_commands -init 'export PATH="${PATH}:${PWD}"'` |
+| `gf_add_tool_commands -ext <ext> -arg <args> '<commands>'` | Append custom tool commands | `gf_add_tool_commands -ext sh -arg "-e" 'echo "Running"'` |
+| `gf_choose -variable VAR -prompt "<message>" -keys <variants>` | Interactive prompt for user input | `gf_choose -variable CHOICE -prompt "Yes or No?" -keys YN` |
+| `gf_submit_task [-silent] [-wait <Task>...] [-want <Task>...]` | Submit the current task to the scheduler | `gf_submit_task` |
+| `gf_set_flow_options [-local\| -grid\| -sge\| -lsf] [-dir <run_dir>] [-today]` | Configure flow‑wide options | `gf_set_flow_options -dir ./runs -today` |
+| `gf_set_task_options [-tasks <pattern>] [-cpu N] [-mem M] [-local\| -grid\| -sge\| -lsf]` | Set default options for task groups | `gf_set_task_options -tasks '*Gen*' -cpu 4 -mem 8000 -grid` |
+| `gf_source [-once] <file.gf>` | Source another `.gf` script | `gf_source ../templates/project/project.common.gf` |
 
 These commands cover the majority of day‑to‑day interactions with Generic Flow: creating tasks, defining what they do, managing dependencies, configuring the overall flow, and providing user feedback.
-For additional information please run `gflow -help`.
+
+For additional information, please run `gflow -help`.
 
 ## Core Concepts
 
@@ -263,7 +302,7 @@ gf_set_task_options MyTask \
 
 ```bash
 # Prompt user for task execution
-gf_choose -keep -variable RUN_TASK -keys YN -prompt "Run task? (Y/N)"
+gf_choose -keep -variable RUN_TASK -keys YN -default Y -prompt "Run task? (Y/N)"
 
 if [ "$RUN_TASK" == "Y" ]; then
     gf_create_task -name MyTaskOptional
@@ -275,6 +314,7 @@ fi
 ## Task Dependencies
 
 ### Mother-Child Dependencies
+
 #### Diagram: Simple Mother-Child
 
 ```text
@@ -282,7 +322,6 @@ Task1 (Independent) ──────> Task2 (Child of Task1)
       │                           │
       └─────── waits_for ─────────┘
 ```
-
 
 ```bash
 # Task2 waits for Task1
@@ -296,6 +335,7 @@ gf_submit_task
 ```
 
 ### Multiple Dependencies
+
 #### Diagram: Multiple Dependencies (Diamond Pattern)
 
 ```text
@@ -303,7 +343,6 @@ gf_submit_task
                                ├──> Task3 (Waits for Task1 + Task2)
         Task2 (Root) ─────────>┘
 ```
-
 
 ```bash
 # Task3 waits for Task1 and Task2
@@ -315,12 +354,12 @@ gf_submit_task
 ```
 
 ### Wait for Last Mother
+
 #### Diagram: Wait for Last Mother
 
 ```text
 Task3 (Last) ─────────> Task4 (Waits for last Task3)
 ```
-
 
 ```bash
 # Task waits for the last execution of mother task
@@ -330,6 +369,7 @@ gf_submit_task
 ```
 
 ### Grouping for Sequential Execution
+
 #### Diagram: Sequential Grouping
 
 ```text
@@ -339,24 +379,21 @@ Task5 (1/2 in MyGroup) ───────> Task7 (3/2 in MyGroup)
 Task6 (2/2 in MyGroup) ───────>
 ```
 
-
 ```bash
-
 # Tasks in the same group run sequentially
 gf_set_task_options Task5 Task6 Task7 -group MyGroup -parallel 2
 
 gf_create_task -name Task5
-gf_set_task_command 'echo "Task5 running in group MyGroup"'
+gf_set_task_command 'echo "Task5 running in group MyGroup"; sleep 1'
 gf_submit_task
 
 gf_create_task -name Task6
-gf_set_task_command 'echo "Task6 running in group MyGroup"'
+gf_set_task_command 'echo "Task6 running in group MyGroup"; sleep 1'
 gf_submit_task
 
 gf_create_task -name Task7
-gf_set_task_command 'echo "Task7 running in group MyGroup"'
+gf_set_task_command 'echo "Task7 running in group MyGroup"; sleep 1'
 gf_submit_task
-
 ```
 
 ## Flow Execution
@@ -501,6 +538,7 @@ source trace_timing.tcl
 trace_timing -highlight
 ```
 
+
 ## Configuration
 
 ### Generic Config Toolkit (MMMC & OCV)
@@ -523,14 +561,14 @@ gconfig::add_section {
 }
 ```
 
-## Demo scripts
+## Demo Scripts
 
 The demo scripts (`templates/demo/`) are small, self‑explaining flows that showcase the core features of Generic Flow (task creation, dependencies, grid submission, etc.).
 Run them individually to verify your installation, e.g.:
 
 ```bash
 cd templates/demo/01-shell
-../../bin/gflow shell.gf
+./shell.gf
 ```
 
 For a full list of demo scripts and their purpose, see the dedicated demo README: `templates/demo/README.md`.
@@ -543,10 +581,18 @@ It is the starting point for real ASIC projects. After cloning the repo you can 
 
 ```bash
 mkdir my_asic_proj && cd my_asic_proj
-cp -R ../templates/project/* .
+cp -R /path/to/gflow/templates/project/* .
 ```
 
 Then follow the **Quick‑Start** guide in `templates/project/README.md` to customise placeholders, add RTL, and run the master flow.
+
+## See Also
+
+- **[/RELEASE.md](RELEASE.md)** - Version history and release notes
+- **[Generic Flow Binaries](bin/README.md)** - Detailed documentation for all utilities and tools
+- **[Generic Flow Demo](templates/demo/README.md)** - Learn with working demo examples
+- **[Generic Flow Project Template](templates/project/README.md)** - Complete project setup guide
+- Run `gflow -help` for command‑line documentation
 
 ## License
 

@@ -29,7 +29,7 @@ gf_set_task_command '
 gf_submit_task -wait Task1 -silent
 
 # Task4 – depends on Task3
-gf_choose -variable CHOICE -prompt "Yes or No?" -keys YN
+gf_choose -variable CHOICE -prompt "Yes or No?" -keys YN -default Y
 if [ "$CHOICE" == "Y" ]; then
     gf_create_task -name Task4
     gf_set_task_command 'bash'

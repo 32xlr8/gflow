@@ -2,9 +2,32 @@
 
 This document provides a comprehensive history of releases for Generic Flow (gflow), an ASIC design flow automation framework.
 
+## Related Documentation
+
+| File | Purpose |
+|------|---------|
+| [/README.md](README.md) | Main documentation |
+| [Generic Flow Binaries](bin/README.md) | Detailed tool documentation |
+| [Generic Flow Demo](templates/demo/README.md) | Demo flow tutorials |
+| [Generic Flow Project Template](templates/project/README.md) | Full project template documentation |
+
 ---
 
-## [5.6.2] - 2026-12-28 (Unreleased)
+## Release Summary
+
+| Version | Date | Key Highlights |
+|---------|------|----------------|
+| 5.6.2 | 2026-12-28 | README.md overhaul, gconfig qrc options, SSH Grid fixes, voltage variants |
+| 5.6.1 | 2026-03-29 | Incremental template, bug fixes, Tempus derates |
+| 5.5.4 | 2025-12-31 | ECO DB, DEF in Tempus STA, Git integration |
+| 5.5.3 | 2025-10-18 | Bash data-in flow, Tempus split, SSH Grid |
+| 5.5.2 | 2025-02-15 | Power view, history tasks, local floorplan |
+| 5.5.1 | 2025-02-15 | SDC templates, combined flows, restructured flows |
+| 5.5.0 | 2025-02-09 | Initial versioned release |
+
+---
+
+## [5.6.2] - 2026-12-28
 
 ### Added
 - AI-assisted documentation
@@ -36,7 +59,7 @@ This document provides a comprehensive history of releases for Generic Flow (gfl
 
 ---
 
-## [5.6.2 ] - 2026-03-29
+## [5.6.1] - 2026-03-29
 
 ### Added
 - Incremental template support (`blocks/template.incr/`)
@@ -205,26 +228,8 @@ This document provides a comprehensive history of releases for Generic Flow (gfl
 
 ---
 
-## Release Summary
-
-| Version | Date | Key Highlights |
-|---------|------|----------------|
-| 5.6.2 | 2026-12-28 | README.md overhaul, gconfig qrc options, SSH Grid fixes, voltage variants |
-| 5.6.2  | 2026-03-29 | Incremental template, bug fixes, Tempus derates |
-| 5.5.4 | 2025-12-31 | ECO DB, DEF in Tempus STA, Git integration |
-| 5.5.3 | 2025-10-18 | Bash data-in flow, Tempus split, SSH Grid |
-| 5.5.2 | 2025-02-15 | Power view, history tasks, local floorplan |
-| 5.5.1 | 2025-02-15 | SDC templates, combined flows, restructured flows |
-| 5.5.0 | 2025-02-09 | Initial versioned release |
-
----
-
 ## About Generic Flow
 
 Generic Flow (gflow) is a bash-based task scheduling and automation framework designed for ASIC design flows. It provides automatic dependency management, directory structure creation, and flow snapshots for reproducible chip design workflows.
 
 For more information, see the [README](README.md) and [LICENSE](LICENSE).
-
----
-
-*Generated from git history on 2026-12-28*

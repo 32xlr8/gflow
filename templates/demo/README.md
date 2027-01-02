@@ -1,10 +1,27 @@
-# Generic Flow Demo Templates v5.6.2
+# Generic Flow Demo v5.6.2
 
-This directory contains self-explained flow scripts that demonstrate various Generic Flow functionality.
+This directory contains self‑explaining flow scripts that demonstrate various Generic Flow functionalities.
+
+## Table of Contents
+
+- [Directory Structure](#directory-structure)
+- [Demos Overview](#demos-overview)
+  - [01-shell: Shell Commands Demo](#01-shell-shell-commands-demo)
+  - [02-script: External Script Execution](#02-script-external-script-execution)
+  - [03-status: Task Status Monitoring](#03-status-task-status-monitoring)
+  - [04-mother: Mother-Daughter Dependencies](#04-mother-mother-daughter-dependencies)
+  - [05-wait: Complex Task Dependencies](#05-wait-complex-task-dependencies)
+  - [06-use: Flow Data Sharing](#06-use-flow-data-sharing)
+  - [07-flow: Combined Sub-Flows](#07-flow-combined-sub-flows)
+  - [08-gconfig: Generic Config MMMC Demo](#08-gconfig-generic-config-mmmc-demo)
+  - [09-grid: SSH Grid Submission Demo](#09-grid-ssh-grid-submission-demo)
+  - [10-readme: README Information Demo](#10-readme-readme-information-demo)
+- [Running Demos](#running-demos)
+- [See Also](#see-also)
 
 ## Directory Structure
 
-```
+```text
 templates/demo/
 ├── 01-shell/      # Shell commands demo
 ├── 02-script/     # External script execution demo
@@ -13,14 +30,15 @@ templates/demo/
 ├── 05-wait/       # Task waiting with variables demo
 ├── 06-use/        # Flow data sharing demo
 ├── 07-flow/       # Combined sub-flows demo
-└── 08-gconfig/    # Generic Config MMMC demo
-├── 09-grid/ # SSH Grid submission demo
-└── 10-readme/ # README information demo
+├── 08-gconfig/    # Generic Config MMMC demo
+├── 09-grid/       # SSH Grid submission demo
+└── 10-readme/     # README information demo
 ```
 
 ## Demos Overview
 
 ### 01-shell: Shell Commands Demo
+
 Demonstrates running shell commands in tasks.
 
 **Flow:** `01-shell/shell.gf`
@@ -29,7 +47,10 @@ Demonstrates running shell commands in tasks.
 
 **Task:** `Command`
 
+> Run this demo to learn basic task creation and execution.
+
 ### 02-script: External Script Execution
+
 Demonstrates executing external shell scripts from tasks.
 
 **Flow:** `02-script/script.gf`
@@ -38,7 +59,10 @@ Demonstrates executing external shell scripts from tasks.
 
 **Task:** `Script`
 
+> Useful for integrating scripts into flows.
+
 ### 03-status: Task Status Monitoring
+
 Demonstrates task status monitoring with automatic log parsing.
 
 **Flow:** `03-status/status.gf`
@@ -56,6 +80,7 @@ Demonstrates task status monitoring with automatic log parsing.
 - `Failed.log` - Example failed task log
 
 ### 04-mother: Mother-Daughter Dependencies
+
 Demonstrates simple task dependencies.
 
 **Flow:** `04-mother/mother.gf`
@@ -69,6 +94,7 @@ Demonstrates simple task dependencies.
 - Automatic dependency management
 
 ### 05-wait: Complex Task Dependencies
+
 Demonstrates advanced task dependency patterns.
 
 **Flow:** `05-wait/parents.gf`
@@ -85,6 +111,7 @@ Demonstrates advanced task dependency patterns.
 - Multiple mother tasks per child
 
 ### 06-use: Flow Data Sharing
+
 Demonstrates how flows can share data.
 
 **Flows:**
@@ -103,6 +130,7 @@ Demonstrates how flows can share data.
 - `gf_want_task -exact` - Wait for specific task
 
 ### 07-flow: Combined Sub-Flows
+
 Demonstrates composing multiple sub-flows.
 
 **Flow:** `07-flow/flow.gf`
@@ -150,6 +178,7 @@ Demonstrates composing multiple sub-flows.
 - `gf_want_task -variable` - Capture task name for use in another flow
 
 ### 08-gconfig: Generic Config MMMC Demo
+
 Demonstrates Generic Config for MMMC (Multiple Mode Multiple Corner) configuration.
 
 **Flows:**
@@ -172,30 +201,28 @@ Demonstrates Generic Config for MMMC (Multiple Mode Multiple Corner) configurati
 Demonstrates submitting tasks to an SSH grid and monitoring job status.
 
 **Directory contents:**
-
 - `run_me.sh` - Helper script to set up and run the grid demo
 - `config.grid` - Grid configuration file defining SSH host (current host)
 - `grid.gf` - Flow that demonstrates parallel task submission to grid
 
 **Features:**
-
 - SSH-based distributed execution
 - Task groups and parallel execution on grid
 - `grid.submit` command for task submission
 - Real-time grid status monitoring with `grid.status`
+
+> See **[../../bin/README.md](../../bin/README.md)** for detailed grid configuration.
 
 ### 10-readme: README Information Demo
 
 Demonstrates how to get help and information from flows.
 
 **Directory contents:**
-
 - `run_me.sh` - Helper script to run the demos
 - `popular.gf` - Shows popular task commands combination
 - `dependencies.gf` - Shows task dependency examples
 
 **Features:**
-
 - `gflow -help` - Show help documentation
 - `gflow -info` - Show flow information
 - Interactive task prompts with `gf_choose`
@@ -204,8 +231,13 @@ Demonstrates how to get help and information from flows.
 ## Running Demos
 
 ```bash
+# Clone Generic Flow from GitHub
+git clone https://github.com/32xlr8/gflow
+
+# .. or from GitFlic
+git clone https://gitflic.ru/project/32xlr8/gflow
+
 # From demos directory
-git clone https://github.com/32xlr8/gflow.git
 cd gflow/templates/demo/
 
 # Run any demo (cd into subdirectory first)
@@ -222,10 +254,12 @@ cd ./09-grid && ./run_me.sh
 cd ./10-readme && ./run_me.sh
 ```
 
-## Notes
+> **Note:** All demo flows are self-explaining with inline comments. Tasks prompt for user input using `read` command.
 
-- All demo flows are self-explained with inline comments
-- Tasks prompt for user input using `read` command
-- Log parsing patterns can be customized with `gf_add_*_marks`
-- Task variables can be shared using `gf_want_task -variable`
-- Sub-flows can be combined using `gf_source` and `gf_get_task_dir`
+## See Also
+
+- **[/README.md](../../README.md)** - Main documentation and quick reference
+- **[/RELEASE.md](../../RELEASE.md)** - Release notes and version history
+- **[Generic Flow Binaries](../../bin/README.md)** - Detailed tool and utility documentation  
+- **[Generic Flow Project Template](../project/README.md)** - Complete project template guide
+- Run `gflow -help` for command‑line documentation

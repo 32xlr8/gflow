@@ -9,7 +9,7 @@ gf_set_task_options MyTask \
     -parallel 1
 
 # Prompt user for task execution
-gf_choose -keep -variable RUN_TASK -keys YN -prompt "Run task? (Y/N)"
+gf_choose -keep -variable RUN_TASK -keys YN -default Y -prompt "Run task? (Y/N)"
 
 if [ "$RUN_TASK" == "Y" ]; then
     gf_create_task -name MyTaskOptional

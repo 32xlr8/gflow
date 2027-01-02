@@ -1,5 +1,42 @@
 # Generic Flow Project Template v5.6.2
 
+## Table of Contents
+
+- [Overview](#overview)
+- [Project Directory Structure](#project-directory-structure)
+  - [Project Root](#project-root)
+- [Architecture & Flow Overview](#architecture--flow-overview)
+  - [Template vs Block](#template-vs-block-key-concept-flow-file-strategy)
+  - [Template Management Modes](#template-management-modes)
+    - [Mode 1: template (Scalable, Experienced Engineers)](#mode-1-template-scalable-experienced-engineers)
+    - [Mode 2: templateincr (Push-button, Less Experienced Teams)](#mode-2-templateincr-push-button-less-experienced-teams)
+  - [Flow Execution Pattern](#flow-execution-pattern)
+- [Roles & Responsibilities](#roles--responsibilities)
+- [Execution Context](#execution-context)
+  - [Working Directory](#working-directory)
+  - [Environment Variables](#environment-variables-from-task-perspective)
+  - [Relative Path Resolution in Tasks](#relative-path-resolution-in-tasks)
+- [Setup & Quick-Start](#setup--quick-start)
+  - [Setup Sequence](#setup-sequence)
+    - [Step 1: Project Setup](#step-1-project-setup)
+    - [Step 2: Customize Project Files](#step-2-customize-project-files)
+    - [Step 3: Block Setup](#step-3-block-setup)
+    - [Step 4: Customize Block Files](#step-4-customize-block-files)
+    - [Step 5: Data Preparation](#step-5-data-preparation)
+    - [Step 6: Run Flow](#step-6-run-flow)
+- [Variable Glossary](#variable-glossary)
+- [Placeholder Checklist](#placeholder-checklist)
+- [Common Commands](#common-commands)
+- [Key Components](#key-components)
+  - [Project Files](#project-files)
+  - [Tool Plugins](#tool-plugins)
+  - [Tool Steps](#tool-steps)
+  - [Block Template Flows](#block-template-flows)
+  - [Special Scripts](#special-scripts-blockstemplatescripts)
+- [Flow History Report Generator](#flow-history-report-generator)
+- [Log and Flow Snapshot Files](#log-and-flow-snapshot-files)
+- [See Also](#see-also)
+
 ## Overview
 
 Generic Flow is a tool for generating and running Linux scripts.
@@ -19,9 +56,9 @@ project/
 │   │   ├── block.*.gf         # Tool-specific configs (COPY from ../template/)
 │   │   └── work_$USER/        # User-specific working directory
 │   │       └── $FLOW.$DATE/   # Run directory
-│   │           ├── in/              # Symlinks to ../../in
-│   │           ├── out/             # Output data
-│   │           ├── reports/         # Reports
+│   │           ├── in/              # Shared tasks inputs
+│   │           ├── out/             # Shared tasks outputs
+│   │           ├── reports/         # Shared tasks reports
 │   │           ├── logs/            # Task logs (run.log, $TASK.log)
 │   │           ├── scripts/         # Generated scripts
 │   │           └── tasks/           # Task execution directories
@@ -150,8 +187,10 @@ All non‑absolute paths in task commands are relative to the task directory:
 mkdir /my/project/directory/
 cd /my/project/directory/
 
-# Clone Generic Flow
+# Clone Generic Flow from GitHub
 git clone https://github.com/32xlr8/gflow
+
+# .. or from GitFlic
 git clone https://gitflic.ru/project/32xlr8/gflow
 
 # Copy project template
@@ -196,7 +235,9 @@ cp blocks/template/scripts/*.tcl blocks/my_block/scripts/
 
 #### Step 6: Run Flow
 
-NOTE: Before running the full master flow (`flow.gf`), you should first run individual flows to set up the design properly. Each flow handles a specific stage of the ASIC design process.
+> **⚠️ Important:** Before running the full master flow (`flow.gf`), you should first run individual flows to set up the design properly. Each flow handles a specific stage of the ASIC design process.
+>
+> **Recommended sequence:** Run flows in order (Genus FE → Innovus FP → Innovus BE → Innovus OUT → Calibre → Tempus → Voltus) before attempting the master flow.
 
 **If NOT copied flows:**
 ```bash
@@ -208,26 +249,26 @@ cd blocks/my_block/
 cd blocks/my_block/
 ./flow.gf
 ```
-The flow will prompt you to enable/disable each tool flow (Y/N).
+The flow will prompt you to enable/disable each tool flow (Y/N) if now specified directly.
 
 ## Variable Glossary
 
 | Variable | Description | Typical Value / Example |
 |----------|-------------|--------------------------|
-| `DESIGN_NAME` | Top‑level design identifier used for file naming | `my_block` |
+| `DESIGN_NAME` | Top‑level design identifier | `my_block` |
 | `POWER_NETS_CORE` | List of core power net names | `VDD VDDP` |
 | `GROUND_NETS_CORE` | List of core ground net names | `VSS VSSP` |
 | `RTL_FILES` | Space‑separated list of RTL source files | `my_block.sv macros.sv` |
-| `LEF_FILES` | Standard‑cell and macro LEF files | `/path/standard.lef /path/macro.lef` |
 | `CADENCE_TLEF_FILES` | Technology LEF/TLEF files | `/path/tech.tlef` |
+| `LEF_FILES` | Standard‑cell and macro LEF files | `/path/standard.lef /path/macro.lef` |
 | `CADENCE_TCD_FILES` | FEOL/BEOL TCD files | `/path/feol.tcd /path/beol.tcd` |
 | `CALIBRE_DRC_RULES` / `CALIBRE_LVS_RULES` | Calibre rule decks | `/path/drc.rul /path/lvs.rul` |
 | `VOLTUS_PGV_SPICE_MODELS` | PGV spice model directory | `/path/pgv/models` |
 | `VOLTUS_EM_MODELS` | Electromigration rule files | `/path/em/models` |
 | `QUANTUS_DUMMY_TOP` / `QUANTUS_DUMMY_GDS` | Dummy‑fill top cell and GDS | `dummy_top` `dummy_top.gds` |
-| `GF_RUN_DIR` | Root of the current run (created by Generic Flow) | `blocks/my_block/work_$USER/full_flow.20261229` |
+| `GF_RUN_DIR` | Root of the current run (created by Generic Flow) | `blocks/my_block/work_$USER/full_flow.20270101` |
 | `GF_WORK_DIR` | Block directory | `blocks/my_block` |
-| `GF_RUN_NAME` | Run name (`$FLOW.$DATE`) | `full_flow.20261229` |
+| `GF_RUN_NAME` | Run name (`$FLOW.$DATE`) | `full_flow.20270101` |
 
 ## Placeholder Checklist
 
@@ -411,3 +452,11 @@ perl ../../tools/print_flow_history.pl -html flow_history.html ./work_$USER/*/
 | `$TASK.log` | `$FLOW.$DATE/logs/` | Task log |
 | `$FLOW.$INDEX.gf` | `$FLOW.$DATE/scripts/` | Flow script snapshot |
 | `$FLOW.sources.$INDEX.gf` | `$FLOW.$DATE/scripts/` | Flow dependencies snapshot |
+
+## See Also
+
+- **[/README.md](../../README.md)** - Main documentation and quick reference
+- **[/RELEASE.md](../../RELEASE.md)** - Release notes and version history
+- **[Generic Flow Binaries](../../bin/README.md)** - Detailed tool and utility documentation
+- **[Generic Flow Demo](../demo/README.md)** - Demo flow tutorials
+- Run `gflow -help` for command‑line documentation
